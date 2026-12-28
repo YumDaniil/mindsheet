@@ -640,7 +640,7 @@ export function initSettings(opts) {
         '<p class="settings-note">Ник и пароль, без почты. Без входа всё остаётся локально.</p>',
         '<div class="settings-field">',
         '  <div class="settings-label">Ник</div>',
-        '  <input class="settings-input" id="sync-nick" type="text" placeholder="daniil" spellcheck="false" autocomplete="username" aria-label="Ник">',
+        '  <input class="settings-input" id="sync-nick" type="text" placeholder="придумайте ник" spellcheck="false" autocomplete="username" aria-label="Ник">',
         '</div>',
         '<div class="settings-field">',
         '  <div class="settings-label">Пароль</div>',
