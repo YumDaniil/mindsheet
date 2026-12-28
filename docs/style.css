@@ -532,6 +532,7 @@ html[data-theme="light"] .fmts span, html[data-theme="light"] .cl-row, html[data
   .dlg-maps{grid-template-columns:1fr 1fr}
   .brand-name{font-size:19px}
   .hero h1{font-size:clamp(40px, 13vw, 62px)}
+  .top-try{display:none}
 }
 
 /* ─────────── Меньше движения ─────────── */
