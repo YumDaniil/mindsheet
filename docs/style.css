@@ -111,6 +111,7 @@ html[data-theme="light"] .topbar.scrolled{background:rgba(247,245,241,.8)}
   transition:color .25s, border-color .25s, transform .25s var(--ease);
 }
 .icon-btn:hover{color:var(--amber-2); border-color:rgba(212,136,74,.7); transform:rotate(12deg)}
+.icon-btn.gh-btn:hover{transform:translateY(-2px)}
 .icon-btn svg{width:18px; height:18px; grid-area:1/1}
 html[data-theme="dark"] .i-moon{display:none}
 html[data-theme="light"] .i-sun{display:none}
