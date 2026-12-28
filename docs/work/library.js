@@ -90,6 +90,24 @@ export async function initFileStore() {
   return fileReady
 }
 
+/** 2.32: перечитать library.json с диска. После синхронизации список карт
+    на диске меняется (карты приходят с других устройств), а в памяти
+    остаётся прежний. Возвращает true, если индекс действительно изменился. */
+export async function reloadFileLib () {
+  if (!hasFileStore()) return false
+  try {
+    const r = await window.prismShell.fs.read('library.json')
+    if (!r || !r.ok) return false
+    const parsed = JSON.parse(r.text)
+    if (!parsed || !Array.isArray(parsed.maps)) return false
+    const maps = parsed.maps.filter(m => m && m.id && typeof m === 'object')
+    const next = migrateShape(parsed, maps)
+    if (fileLib && JSON.stringify(next) === JSON.stringify(fileLib)) return false
+    fileLib = next
+    return true
+  } catch (_) { return false }
+}
+
 /** Чтение карты с диска (синхронно нельзя — запоминаем в кэш). */
 const dataCache = new Map()
 
@@ -693,6 +711,7 @@ export function mapText(map) {
 export default {
   hasFileStore,
   initFileStore,
+  reloadFileLib,
   preloadMap,
   listMapFiles,
   LIB_KEY,

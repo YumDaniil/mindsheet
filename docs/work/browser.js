@@ -35,6 +35,24 @@ export const SECTIONS = {
   trash: { key: 'trash', label: 'Корзина', title: 'Корзина' }
 }
 
+/* 2.32: после синхронизации library.json на диске меняется (карты приходят
+   с других устройств), а индекс в памяти оставался прежним. Перечитываем
+   его и перерисовываем экран - иначе список не обновлялся, а следующее
+   сохранение из интерфейса затирало скачанный индекс своей старой копией. */
+let syncRefreshHooked = false
+function hookSyncRefresh () {
+  if (syncRefreshHooked) return
+  const s = window.prismShell && window.prismShell.sync
+  if (!s || typeof s.onChanged !== 'function') return
+  syncRefreshHooked = true
+  s.onChanged(st => {
+    if (!st || st.state !== 'synced') return
+    Promise.resolve(lib.reloadFileLib && lib.reloadFileLib()).then(changed => {
+      if (changed && isVisible()) render()
+    }).catch(() => {})
+  })
+}
+
 const state = {
   filter: 'all',
   folderId: null,     // 1.10 (§3): выбранная папка; null + filter 'folder' + without=true — «Без папки»
@@ -1160,6 +1178,8 @@ export function init(handlers = {}) {
       act('create')
     }
   })
+
+  hookSyncRefresh()
 
   return api
 }
