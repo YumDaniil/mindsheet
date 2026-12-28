@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MindSheet — карты мыслей с ИИ-помощником и синхронизацией</title>
-<meta name="description" content="MindSheet — приложение для карт мыслей: ветки, листы, теги, ИИ-чат, который правит карту, и синхронизация между Mac. Для macOS, Windows и Linux.">
+<title>MindSheet - карты мыслей с ИИ-помощником и синхронизацией</title>
+<meta name="description" content="MindSheet - приложение для карт мыслей: ветки, листы, теги, ИИ-чат, который правит карту, и синхронизация между Mac. Для macOS, Windows и Linux.">
 <meta name="theme-color" content="#0e0c0a">
-<meta property="og:title" content="MindSheet — карты мыслей с ИИ-помощником">
+<meta property="og:title" content="MindSheet - карты мыслей с ИИ-помощником">
 <meta property="og:description" content="Ветки, листы, теги и заметки на одном спокойном холсте. ИИ-чат правит карту, синхронизация переносит её на другое устройство в зашифрованном виде.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mindsheet.ru/">
@@ -41,7 +41,7 @@
 
 <!-- ═══════════ ШАПКА ═══════════ -->
 <header class="topbar" id="topbar">
-  <a class="brand" href="#top" aria-label="MindSheet — наверх">
+  <a class="brand" href="#top" aria-label="MindSheet - наверх">
     <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <rect x="2.5" y="2.5" width="27" height="27" rx="8.5" stroke="currentColor" stroke-width="2.2"/>
       <path d="M9 16h6.5c3.6 0 3.8-5 8.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -75,8 +75,8 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow" data-reveal>Карты мыслей&nbsp;· macOS&nbsp;· Windows&nbsp;· Linux&nbsp;· веб</p>
-        <h1 data-reveal style="--d:1">Из хаоса мыслей —<br><em>чистый лист</em></h1>
-        <p class="lead" data-reveal style="--d:2">MindSheet собирает мысли в ветки, а ветки — в листы. ИИ-помощник читает и правит вашу карту, а синхронизация переносит её на другое устройство в зашифрованном виде.</p>
+        <h1 data-reveal style="--d:1">Из хаоса мыслей -<br><em>чистый лист</em></h1>
+        <p class="lead" data-reveal style="--d:2">MindSheet собирает мысли в ветки, а ветки - в листы. ИИ-помощник читает и правит вашу карту, а синхронизация переносит её на другое устройство в зашифрованном виде.</p>
         <div class="cta-row" data-reveal style="--d:3">
           <a class="btn btn-primary btn-lg" href="#download">
             Скачать для macOS
@@ -96,7 +96,7 @@
           <svg id="heroMap" aria-label="Пример карты мыслей MindSheet" role="img"></svg>
         </div>
         <div class="hero-note" aria-hidden="true">
-          <span class="hn-dot"></span> живая карта — нарисуйте такую же за минуту
+          <span class="hn-dot"></span> живая карта - нарисуйте такую же за минуту
         </div>
       </div>
     </div>
@@ -118,8 +118,8 @@
   <section class="section" id="showcase">
     <div class="wrap">
       <p class="eyebrow" data-reveal>Как это выглядит</p>
-      <h2 data-reveal style="--d:1">Вся карта — на одном холсте</h2>
-      <p class="sub" data-reveal style="--d:2">Ветки растут вправо, линии — под текстом, текст — над линиями. Шесть спокойных оттенков, заметки, теги и иконки. А листов может быть сколько угодно.</p>
+      <h2 data-reveal style="--d:1">Вся карта - на одном холсте</h2>
+      <p class="sub" data-reveal style="--d:2">Ветки растут вправо, линии - под текстом, текст - над линиями. Шесть спокойных оттенков, заметки, теги и иконки. А листов может быть сколько угодно.</p>
 
       <div class="mock-wrap" data-reveal style="--d:2">
         <div class="mock" data-tilt>
@@ -129,20 +129,25 @@
             <span class="mock-export">Экспорт</span>
           </div>
           <div class="mock-canvas">
-            <svg id="appMap" aria-hidden="true"></svg>
-            <div class="mock-sheets" aria-hidden="true">
-              <span class="ms-chip active">1 · Запуск</span>
-              <span class="ms-chip">2 · План</span>
-              <span class="ms-chip">3 · Идеи</span>
-              <span class="ms-plus">+</span>
+            <svg id="appMap" tabindex="0" role="application" aria-label="Живая карта мыслей. Щёлкните узел: Tab - добавить подтему, Enter - тему, F2 - переименовать, Delete - удалить. Холст можно тянуть, масштаб - кнопками внизу."></svg>
+            <div class="mock-sheets" role="group" aria-label="Листы карты">
+              <button type="button" class="ms-chip active" data-sheet="0">1 · Запуск</button>
+              <button type="button" class="ms-chip" data-sheet="1">2 · План</button>
+              <button type="button" class="ms-chip" data-sheet="2">3 · Идеи</button>
+              <button type="button" class="ms-plus" data-sheet="add" aria-label="Новый лист">+</button>
             </div>
           </div>
-          <div class="mock-foot" aria-hidden="true">
-            <span>− 100% +</span>
-            <span>лист 1 / 3</span>
-            <span>поиск · карта · drag · клавиши</span>
+          <div class="mock-foot">
+            <span class="mf-zoom">
+              <button type="button" class="mf-btn" data-zoom="-1" aria-label="Уменьшить масштаб">−</button>
+              <button type="button" class="mf-btn mf-pct" id="mfPct" aria-label="Сбросить масштаб">100%</button>
+              <button type="button" class="mf-btn" data-zoom="1" aria-label="Увеличить масштаб">+</button>
+            </span>
+            <span id="mfSheet">лист 1 / 3</span>
+            <span class="mf-hint">Tab - подтема · Enter - тема · F2 - имя · Del - удалить</span>
           </div>
         </div>
+        <p class="mock-tip"><span class="tip-dot"></span> Живая карта: щёлкните узел, нажмите <kbd>Tab</kbd> или <kbd>Enter</kbd> - и тяните холст. Листы переключаются внизу окна.</p>
       </div>
     </div>
   </section>
@@ -152,14 +157,14 @@
     <div class="wrap">
       <p class="eyebrow" data-reveal>Возможности</p>
       <h2 data-reveal style="--d:1">Не просто картинка с ветками</h2>
-      <p class="sub" data-reveal style="--d:2">MindSheet — рабочий инструмент: ИИ, который понимает карту, и всё, что нужно для ежедневной работы с мыслями.</p>
+      <p class="sub" data-reveal style="--d:2">MindSheet - рабочий инструмент: ИИ, который понимает карту, и всё, что нужно для ежедневной работы с мыслями.</p>
 
       <div class="bento">
         <!-- ИИ -->
         <article class="card card-ai" data-tilt data-reveal style="--d:0">
           <div class="card-head">
             <h3>Помощник, который правит карту</h3>
-            <p>Опишите, что хотите изменить: «добавь ветку», «перенеси», «переименуй». Чат вызывает инструменты карты и показывает каждый шаг, а перед правкой спрашивает подтверждение. Поиск в интернете и открытие ссылок — там же.</p>
+            <p>Опишите, что хотите изменить: «добавь ветку», «перенеси», «переименуй». Чат вызывает инструменты карты и показывает каждый шаг, а перед правкой спрашивает подтверждение. Поиск в интернете и открытие ссылок - там же.</p>
           </div>
           <div class="chatmock" id="chatmock" aria-hidden="true">
             <div class="cm-row" data-seq="0"><div class="cm-bubble me">Добавь ветку «Релиз» и три темы к ней</div></div>
@@ -167,14 +172,14 @@
             <div class="cm-row" data-seq="2"><span class="cm-tool">add_topic</span><span class="cm-arg">Тесты</span></div>
             <div class="cm-row" data-seq="3"><span class="cm-tool">add_topic</span><span class="cm-arg">Сборка</span></div>
             <div class="cm-row" data-seq="4"><div class="cm-typing"><i></i><i></i><i></i></div></div>
-            <div class="cm-row" data-seq="5"><div class="cm-bubble bot">Готово — ветка «Релиз» уже на карте.</div></div>
+            <div class="cm-row" data-seq="5"><div class="cm-bubble bot">Готово - ветка «Релиз» уже на карте.</div></div>
           </div>
         </article>
 
         <!-- Уровни -->
         <article class="card card-levels" data-tilt data-reveal style="--d:1">
           <h3>Шесть уровней размышления</h3>
-          <p>От Off до Max — сколько модель думает перед ответом.</p>
+          <p>От Off до Max - сколько модель думает перед ответом.</p>
           <div class="levels" aria-hidden="true">
             <span style="--i:0">Off</span><span style="--i:1">Low</span><span style="--i:2">Med</span><span style="--i:3">High</span><span style="--i:4">XHigh</span><span style="--i:5">Max</span>
           </div>
@@ -183,7 +188,7 @@
         <!-- Темы -->
         <article class="card card-themes" data-tilt data-reveal style="--d:2">
           <h3>Тема под настроение</h3>
-          <p>Светлая, тёмная или системная — как в macOS.</p>
+          <p>Светлая, тёмная или системная - как в macOS.</p>
           <div class="themes-vis" aria-hidden="true">
             <i class="sw sw-l"></i><i class="sw sw-d"></i><i class="sw sw-s"></i>
           </div>
@@ -192,7 +197,7 @@
         <!-- Листы -->
         <article class="card card-sheets" data-tilt data-reveal style="--d:3">
           <h3>Листы без счёта</h3>
-          <p>Цели, план и идеи — в одной карте. ⌘1…9 переключают первые девять листов.</p>
+          <p>Цели, план и идеи - в одной карте. ⌘1…9 переключают первые девять листов.</p>
           <div class="sheetvis" aria-hidden="true">
             <span style="--i:0">1</span><span style="--i:1">2</span><span style="--i:2">3</span><span style="--i:3">4</span><span class="plus">+</span>
           </div>
@@ -201,14 +206,14 @@
         <!-- Клавиши -->
         <article class="card card-hotkeys" data-tilt data-reveal style="--d:4">
           <h3>Клавиатура под рукой</h3>
-          <p><kbd>Tab</kbd> — подтема, <kbd>Enter</kbd> — тема, <kbd>F2</kbd> — переименовать, <kbd>Delete</kbd> — удалить.</p>
-          <p class="small"><kbd>⌥⌘N</kbd> — быстрый захват мысли из любого приложения.</p>
+          <p><kbd>Tab</kbd> - подтема, <kbd>Enter</kbd> - тема, <kbd>F2</kbd> - переименовать, <kbd>Delete</kbd> - удалить.</p>
+          <p class="small"><kbd>⌥⌘N</kbd> - быстрый захват мысли из любого приложения.</p>
         </article>
 
         <!-- Форматы -->
         <article class="card card-formats" data-tilt data-reveal style="--d:5">
           <h3>Форматы на все случаи</h3>
-          <p>Родной .mindsheet — со всеми листами. Рядом: .xmind, OPML, SVG, Markdown, PNG и PDF.</p>
+          <p>Родной .mindsheet - со всеми листами. Рядом: .xmind, OPML, SVG, Markdown, PNG и PDF.</p>
           <div class="fmts" aria-hidden="true">
             <span>.mindsheet</span><span>.xmind</span><span>OPML</span><span>SVG</span><span>MD</span><span>PNG</span><span>PDF</span>
           </div>
@@ -217,7 +222,7 @@
         <!-- Чаты -->
         <article class="card card-chats" data-tilt data-reveal style="--d:6">
           <h3>До 50 чатов</h3>
-          <p>Переименование, удаление, у каждого чата — своя сессия. Ничего не теряется среди сообщений.</p>
+          <p>Переименование, удаление, у каждого чата - своя сессия. Ничего не теряется среди сообщений.</p>
           <div class="chatlist" aria-hidden="true">
             <div class="cl-row"><i></i>Запуск продукта</div>
             <div class="cl-row"><i></i>План на неделю</div>
@@ -227,7 +232,7 @@
 
         <!-- Ключи -->
         <article class="card card-own" data-tilt data-reveal style="--d:7">
-          <h3>Ваш ключ — ваш ИИ</h3>
+          <h3>Ваш ключ - ваш ИИ</h3>
           <p>MindSheet работает только с вашим API-ключом. Ключи остаются на устройстве и не синхронизируются.</p>
         </article>
       </div>
@@ -239,13 +244,13 @@
     <div class="wrap sync-grid">
       <div class="sync-copy">
         <p class="eyebrow" data-reveal>Новое в 2.32</p>
-        <h2 data-reveal style="--d:1">Ваши карты —<br>на каждом Mac</h2>
-        <p class="sub" data-reveal style="--d:2">Войдите в аккаунт по нику и паролю — почта не нужна. Карты, корзина и библиотека синхронизируются автоматически.</p>
+        <h2 data-reveal style="--d:1">Ваши карты -<br>на каждом Mac</h2>
+        <p class="sub" data-reveal style="--d:2">Войдите в аккаунт по нику и паролю - почта не нужна. Карты, корзина и библиотека синхронизируются автоматически.</p>
         <ul class="sync-list" data-reveal style="--d:3">
-          <li><b>Аккаунт без почты</b> — ник, пароль и код восстановления.</li>
-          <li><b>Шифрование на устройстве</b> — на сервер файлы уходят только в зашифрованном виде (AES-256-GCM).</li>
-          <li><b>Конфликт решаете вы</b> — оставить версию с этого Mac, с другого или обе карты.</li>
-          <li><b>Правка побеждает удаление</b> — если карту удалили на одном Mac, а на другом её правили, останется правка.</li>
+          <li><b>Аккаунт без почты</b> - ник, пароль и код восстановления.</li>
+          <li><b>Шифрование на устройстве</b> - на сервер файлы уходят только в зашифрованном виде (AES-256-GCM).</li>
+          <li><b>Конфликт решаете вы</b> - оставить версию с этого Mac, с другого или обе карты.</li>
+          <li><b>Правка побеждает удаление</b> - если карту удалили на одном Mac, а на другом её правили, останется правка.</li>
           <li><b>Ключи ИИ не синхронизируются.</b></li>
         </ul>
       </div>
@@ -268,7 +273,7 @@
               <path d="M414 196h164c6 0 10 4 10 9H404c0-5 4-9 10-9Z"/>
               <text x="496" y="236" text-anchor="middle">MacBook Air</text>
             </g>
-            <!-- центр — замок -->
+            <!-- центр - замок -->
             <g class="lockg">
               <circle class="lock-ring r1" cx="300" cy="140" r="46"/>
               <circle class="lock-ring r2" cx="300" cy="140" r="46"/>
@@ -286,7 +291,7 @@
             <circle r="4" class="spark"><animateMotion dur="3.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#sp-right" xlink:href="#sp-right"/></animateMotion></circle>
             <circle r="4" class="spark"><animateMotion dur="3.4s" begin="2.5s" repeatCount="indefinite"><mpath href="#sp-right" xlink:href="#sp-right"/></animateMotion></circle>
           </svg>
-          <p class="sync-cap">Сервер хранит только шифртекст — ключ заперт вашим паролем.</p>
+          <p class="sync-cap">Сервер хранит только шифртекст - ключ заперт вашим паролем.</p>
         </div>
 
         <div class="dialog" aria-hidden="true">
@@ -318,7 +323,7 @@
               <figcaption>MacBook Air · 12:14</figcaption>
             </figure>
           </div>
-          <p class="dlg-names">Если оставить обе — будут созданы: «Мои инструменты 1» и «Мои инструменты 2»</p>
+          <p class="dlg-names">Если оставить обе - будут созданы: «Мои инструменты 1» и «Мои инструменты 2»</p>
           <div class="dlg-btns">
             <span class="dlg-btn">Оставить с этого Mac</span>
             <span class="dlg-btn">Оставить с другого Mac</span>
@@ -335,7 +340,7 @@
       <div class="dl-panel" data-reveal>
         <p class="eyebrow">Скачать</p>
         <h2>Откройте MindSheet</h2>
-        <p class="sub center">Сборки для macOS, Windows и Linux — бесплатно, в GitHub Releases.</p>
+        <p class="sub center">Сборки для macOS, Windows и Linux - бесплатно, в GitHub Releases.</p>
         <div class="dl-grid">
           <a class="dl-card" href="https://github.com/YumDaniil/mindsheet/releases/latest" target="_blank" rel="noopener">
             <span class="dl-ico" aria-hidden="true">
@@ -366,8 +371,8 @@
             <span class="dl-meta">прямо в браузере</span>
           </a>
         </div>
-        <p class="dl-all"><a href="https://github.com/YumDaniil/mindsheet/releases" target="_blank" rel="noopener">Все версии и исходники — на GitHub →</a></p>
-        <p class="dl-note">Сборки не подписаны: на macOS при первом запуске — правый клик → «Открыть», на Windows — «Подробнее» → «Выполнить в любом случае».</p>
+        <p class="dl-all"><a href="https://github.com/YumDaniil/mindsheet/releases" target="_blank" rel="noopener">Все версии и исходники - на GitHub →</a></p>
+        <p class="dl-note">Сборки не подписаны: на macOS при первом запуске - правый клик → «Открыть», на Windows - «Подробнее» → «Выполнить в любом случае».</p>
       </div>
     </div>
   </section>
@@ -384,7 +389,7 @@
         <path d="M9 16c4 0 5 5 10 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         <circle cx="9" cy="16" r="2.2" fill="currentColor"/>
       </svg>
-      <span>MindSheet — карты мыслей, которые всегда под рукой.</span>
+      <span>MindSheet - карты мыслей, которые всегда под рукой.</span>
     </div>
     <nav class="foot-nav" aria-label="Подвал">
       <a href="#features">Возможности</a>
