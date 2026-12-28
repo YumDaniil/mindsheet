@@ -587,3 +587,133 @@ html[data-theme="light"] .fmts span, html[data-theme="light"] .cl-row, html[data
 
 .reduce .mi-link{stroke-dashoffset:0 !important; animation:none !important}
 .reduce .mi-node{animation:none !important}
+
+/* ═══════════════════════════════════════════════════════════════
+   Новый год: сезон 20 декабря - 15 января (класс html.ny).
+   Вне сезона ни одно из правил ниже не применяется.
+   ═══════════════════════════════════════════════════════════════ */
+:root{ --snow-rgb:255,255,255; }
+html[data-theme="light"]{ --snow-rgb:104,128,160; }
+
+/* ───────── Снег ───────── */
+#snow{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
+#nyfx{position:fixed; inset:0; width:100%; height:100%; z-index:70; pointer-events:none}
+
+/* ───────── Гирлянда под шапкой ───────── */
+.ny-garland{position:absolute; left:10px; right:10px; bottom:-24px; height:30px; pointer-events:none; z-index:3}
+.ny-wire{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.ny-wire path{fill:none; stroke:var(--line-2); stroke-width:1.2; vector-effect:non-scaling-stroke; opacity:.75}
+.ny-bulb{
+  position:absolute; width:8px; height:11px; margin-left:-4px;
+  border-radius:50% 50% 46% 46%;
+  background:var(--c, var(--amber-2));
+  box-shadow:0 0 9px 1px var(--c, var(--amber-2));
+  opacity:.7; will-change:opacity;
+  animation:nyBulb 2.9s ease-in-out infinite; animation-delay:var(--t, 0s);
+}
+.ny-bulb::before{content:""; position:absolute; left:50%; top:-5px; width:5px; height:6px; margin-left:-2.5px; border-radius:2px 2px 0 0; background:var(--dim)}
+@keyframes nyBulb{0%,100%{opacity:.36} 45%{opacity:1} 62%{opacity:.6}}
+.ny-blizzard .ny-bulb{animation-duration:1.4s}
+
+/* ───────── Снежные шапки на карточках ───────── */
+html.ny .hero-card::before, html.ny .mock::before, html.ny .dl-panel::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:11px; z-index:3; pointer-events:none;
+  background:
+    radial-gradient(16px 8px at 50% 0, rgba(255,255,255,.92) 0 68%, rgba(255,255,255,0) 72%) 0 0/32px 11px repeat-x,
+    linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,0));
+  opacity:.8;
+}
+html.ny .hero-card::before{border-radius:28px 28px 0 0}
+html.ny .mock::before{border-radius:26px 26px 0 0}
+html.ny .dl-panel::before{border-radius:34px 34px 0 0}
+html.ny[data-theme="light"] .hero-card::before,
+html.ny[data-theme="light"] .mock::before,
+html.ny[data-theme="light"] .dl-panel::before{
+  background:
+    radial-gradient(16px 8px at 50% 0, rgba(150,174,202,.6) 0 68%, rgba(150,174,202,0) 72%) 0 0/32px 11px repeat-x,
+    linear-gradient(180deg, rgba(150,174,202,.4), rgba(150,174,202,0));
+  opacity:.85;
+}
+
+/* ───────── Чип «С Новым годом!» ───────── */
+.ny-chip{
+  display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 8px;
+  margin:22px 0 0; padding:7px 14px 7px 10px; border-radius:999px;
+  border:1px solid rgba(212,136,74,.42);
+  background:linear-gradient(120deg, rgba(212,136,74,.16), rgba(95,143,136,.10));
+  color:var(--ink); font-size:13px; font-weight:700; letter-spacing:.01em; line-height:1.35;
+}
+.ny-chip + .facts{margin-top:22px}
+.ny-chip-tree{width:18px; height:18px; color:var(--sage); flex:none}
+.ny-count{color:var(--muted); font-weight:600}
+.ny-count:empty{display:none}
+
+/* ───────── Ёлочка в подвале ───────── */
+.ny-tree{
+  appearance:none; -webkit-appearance:none; border:0; background:transparent; padding:0;
+  margin-left:10px; width:22px; height:24px; vertical-align:-6px; cursor:pointer; color:var(--sage);
+  transition:transform .25s var(--ease);
+}
+.ny-tree:hover{transform:translateY(-2px) rotate(-3deg)}
+.ny-tree svg{display:block; width:100%; height:100%; overflow:visible}
+.ny-tbody{fill:currentColor; opacity:.92}
+.ny-ttrunk{fill:var(--dim)}
+.ny-tstar{fill:var(--amber-2)}
+.ny-tdot{fill:var(--amber-2); opacity:.3; transition:opacity .3s}
+.ny-tdot.d2{fill:var(--teal)}
+.ny-tdot.d3{fill:var(--lilac)}
+.ny-tdot.d4{fill:#e8c76a}
+.ny-tdot.d5{fill:var(--amber-2)}
+.ny-tree.ny-lit .ny-tdot{animation:nyBulb 1.1s ease-in-out infinite; opacity:1}
+.ny-tree.ny-lit .ny-tdot.d2{animation-delay:.12s}
+.ny-tree.ny-lit .ny-tdot.d3{animation-delay:.26s}
+.ny-tree.ny-lit .ny-tdot.d4{animation-delay:.4s}
+.ny-tree.ny-lit .ny-tdot.d5{animation-delay:.54s}
+
+/* ───────── Тост ───────── */
+.ny-toast{
+  position:fixed; left:50%; bottom:26px; z-index:80;
+  transform:translate(-50%, 14px); opacity:0; visibility:hidden; pointer-events:none;
+  max-width:calc(100vw - 32px); padding:11px 20px; border-radius:999px;
+  border:1px solid rgba(242,179,120,.55); background:rgba(20,16,12,.92); color:#f4eee4;
+  font-family:var(--font-display); font-size:16px; font-weight:600; letter-spacing:.01em; white-space:nowrap;
+  box-shadow:0 18px 44px -18px rgba(0,0,0,.7), 0 0 26px -8px rgba(242,179,120,.5);
+  transition:opacity .3s, transform .35s var(--ease), visibility .3s;
+}
+.ny-toast.on{opacity:1; visibility:visible; transform:translate(-50%, 0)}
+html[data-theme="light"] .ny-toast{
+  background:rgba(255,255,255,.95); color:#2a2723; border-color:rgba(194,118,58,.5);
+  box-shadow:0 18px 40px -22px rgba(42,39,35,.45);
+}
+
+/* ───────── Пасхалка: «∞» → снеговик ───────── */
+.facts dt.ny-inf{cursor:pointer; user-select:none; -webkit-user-select:none}
+.facts dt.ny-snowman{color:#9dc4e6; text-shadow:0 0 22px rgba(157,196,230,.45); animation:nyPop .45s var(--ease)}
+html[data-theme="light"] .facts dt.ny-snowman{color:#5b86b0; text-shadow:none}
+@keyframes nyPop{0%{transform:scale(.7) rotate(-12deg)} 60%{transform:scale(1.14) rotate(6deg)} 100%{transform:scale(1) rotate(0)}}
+
+/* ───────── Пасхалка: зелёные точки → ёлочный шарик ───────── */
+html.ny .hn-dot, html.ny .tip-dot{cursor:pointer; position:relative; transition:transform .3s var(--ease)}
+.hn-dot.ny-ball, .tip-dot.ny-ball{
+  z-index:3; transform:scale(1.9);
+  background:radial-gradient(circle at 34% 28%, #ffe6c2, #e9a552 40%, #b5652c 82%);
+  box-shadow:0 0 12px 2px rgba(242,179,120,.85), 0 0 24px 6px rgba(212,136,74,.35);
+  animation:nyBallPop .6s var(--ease);
+}
+.hn-dot.ny-ball::after, .tip-dot.ny-ball::after{
+  content:""; position:absolute; left:50%; top:-5px; width:6px; height:5px; margin-left:-3px;
+  border-radius:2px 2px 0 0; background:var(--dim);
+}
+@keyframes nyBallPop{0%{transform:scale(.6)} 55%{transform:scale(2.3)} 100%{transform:scale(1.9)}}
+
+/* ───────── Пасхалка: узел «Ёлка» на живой карте ───────── */
+.mi-node.ny-tree-node rect{fill:#2f6b45; stroke:#8fbf7a; stroke-opacity:1}
+.mi-node.ny-tree-node text{fill:#f6f1e6}
+.mi-node.ny-tree-node.root text{fill:#f6f1e6}
+.mi-node.ny-tree-node .mi-star{fill:#ffd27a; pointer-events:none; animation:nyStar 2.4s ease-in-out infinite}
+@keyframes nyStar{0%,100%{opacity:.6} 50%{opacity:1}}
+
+/* ───────── Меньше движения: новогоднее тоже статично ───────── */
+.reduce .ny-bulb, .reduce .ny-tdot, .reduce .mi-star, .reduce .ny-ball,
+.reduce .ny-snowman, .reduce .ny-tree, .reduce .ny-toast{animation:none !important}
+.reduce .ny-toast, .reduce .ny-tree, .reduce .hn-dot, .reduce .tip-dot{transition:none !important}

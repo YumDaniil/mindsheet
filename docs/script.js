@@ -11,6 +11,25 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduce) root.classList.add('reduce')
 
+  /* ───────── Новогодний сезон (20 декабря - 15 января) ───────── */
+  const NY = (function () {
+    try {
+      const q = new URLSearchParams(location.search).get('ny')
+      if (q === '1') return true
+      if (q === '0') return false
+    } catch (_) {}
+    const d = new Date()
+    const m = d.getMonth()
+    const day = d.getDate()
+    return (m === 11 && day >= 20) || (m === 0 && day <= 15)
+  })()
+  if (NY) root.classList.add('ny')
+
+  // тост из новогоднего блока (объявлен ниже) - безопасный вызов откуда угодно
+  function nySay (text, ms) {
+    if (window.__ny && typeof window.__ny.toast === 'function') window.__ny.toast(text, ms)
+  }
+
   /* ───────── Тема ───────── */
   const THEME_KEY = 'mindsheet.site.theme'
   try {
@@ -31,6 +50,7 @@
       try { localStorage.setItem(THEME_KEY, root.dataset.theme) } catch (_) {}
       syncThemeColor()
       if (window.__net && window.__net.recolor) window.__net.recolor()
+      if (window.__snow && window.__snow.recolor) window.__snow.recolor()
     })
   }
 
@@ -744,6 +764,22 @@
         t.textContent = n.text
         g.appendChild(t)
 
+        // новогодняя пасхалка: узел с именем «Ёлка» становится ёлочкой
+        if (NY) {
+          const low = String(n.text).trim().toLowerCase()
+          if (low === 'ёлка' || low === 'елка') {
+            g.classList.add('ny-tree-node')
+            const star = document.createElementNS(NS, 'text')
+            star.setAttribute('x', n.w - 2)
+            star.setAttribute('y', -3)
+            star.setAttribute('text-anchor', 'middle')
+            star.setAttribute('font-size', '12')
+            star.classList.add('mi-star')
+            star.textContent = '★'
+            g.appendChild(star)
+          }
+        }
+
         g.style.setProperty('--i', seq++)
         vp.appendChild(g)
       })
@@ -823,6 +859,10 @@
       if (commit && info && val && val !== info.node.text) {
         info.node.text = val
         goLive()
+        if (NY) {
+          const low = val.trim().toLowerCase()
+          if (low === 'ёлка' || low === 'елка') nySay('На карте выросла ёлочка', 2400)
+        }
       }
       render()
       svg.focus()
@@ -963,6 +1003,464 @@
     }
 
     render()
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     Новогодняя атмосфера и пасхалки.
+     Работает только 20 декабря - 15 января или принудительно ?ny=1;
+     при ?ny=0 не создаётся ничего.
+     ═══════════════════════════════════════════════════════════════ */
+  if (NY) initNewYear()
+
+  function initNewYear () {
+    const FX_COLORS = ['#f2b378', '#d4884a', '#e8c76a', '#5f8f88', '#7d9668', '#8b7aa8', '#ffffff']
+    const BULB_COLORS = ['var(--amber-2)', 'var(--teal)', 'var(--lilac)', 'var(--sage)']
+
+    /* ───────── Тост ───────── */
+    const toastEl = document.createElement('div')
+    toastEl.className = 'ny-toast'
+    toastEl.setAttribute('role', 'status')
+    document.body.appendChild(toastEl)
+    let toastT = 0
+    function toast (text, ms) {
+      toastEl.textContent = text
+      toastEl.classList.add('on')
+      clearTimeout(toastT)
+      toastT = setTimeout(function () { toastEl.classList.remove('on') }, ms || 2600)
+    }
+
+    /* ───────── Искры и салют (один canvas, самоочистка) ───────── */
+    let fx = null
+    let fxCtx = null
+    let fxRaf = 0
+    let fxLast = 0
+    let fxW = 0
+    let fxH = 0
+    let fxStillT = 0
+    const fxParts = []
+
+    function fxSize () {
+      if (!fx) return
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      fxW = Math.max(1, window.innerWidth)
+      fxH = Math.max(1, window.innerHeight)
+      fx.width = Math.round(fxW * dpr)
+      fx.height = Math.round(fxH * dpr)
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+    function fxEnsure () {
+      if (fx) return
+      fx = document.createElement('canvas')
+      fx.id = 'nyfx'
+      fx.setAttribute('aria-hidden', 'true')
+      document.body.appendChild(fx)
+      fxCtx = fx.getContext('2d')
+      fxSize()
+      window.addEventListener('resize', fxSize)
+    }
+    function fxDot (p) {
+      fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life / 22))
+      fxCtx.fillStyle = p.c
+      fxCtx.beginPath()
+      fxCtx.arc(p.x, p.y, Math.max(0.5, p.r), 0, 6.2832)
+      fxCtx.fill()
+    }
+    // reduced-motion: один статичный кадр без анимации
+    function fxStill () {
+      if (!fxCtx) return
+      fxCtx.clearRect(0, 0, fxW, fxH)
+      for (let i = 0; i < fxParts.length; i++) fxDot(fxParts[i])
+      fxCtx.globalAlpha = 1
+      clearTimeout(fxStillT)
+      fxStillT = setTimeout(function () {
+        fxParts.length = 0
+        if (fxCtx) fxCtx.clearRect(0, 0, fxW, fxH)
+      }, 700)
+    }
+    function fxTick (now) {
+      if (!fxLast) fxLast = now
+      const k = Math.min(2.4, Math.max(0.2, (now - fxLast) / 16.7))
+      fxLast = now
+      fxCtx.clearRect(0, 0, fxW, fxH)
+      for (let i = fxParts.length - 1; i >= 0; i--) {
+        const p = fxParts[i]
+        p.x += p.vx * k
+        p.y += p.vy * k
+        p.vy += p.g * k
+        const drag = Math.pow(0.986, k)
+        p.vx *= drag
+        p.vy *= drag
+        p.life -= k
+        if (p.life <= 0 || p.y > fxH + 40) { fxParts.splice(i, 1); continue }
+        fxDot(p)
+      }
+      fxCtx.globalAlpha = 1
+      if (fxParts.length) {
+        fxRaf = requestAnimationFrame(fxTick)
+      } else {
+        fxRaf = 0
+        fxLast = 0
+        fxCtx.clearRect(0, 0, fxW, fxH)
+      }
+    }
+    function fxBurst (x, y, opts) {
+      opts = opts || {}
+      fxEnsure()
+      const n = opts.n || 28
+      const speed = opts.speed || 4.4
+      const cols = opts.colors || FX_COLORS
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * 6.2832
+        const v = speed * (0.22 + Math.random() * 0.9)
+        fxParts.push({
+          x: x, y: y,
+          vx: Math.cos(a) * v,
+          vy: Math.sin(a) * v - (opts.up == null ? 1 : opts.up),
+          g: opts.g == null ? 0.075 : opts.g,
+          life: (opts.life || 30) + Math.random() * (opts.jitter || 22),
+          r: (opts.r || 2) * (0.45 + Math.random() * 0.9),
+          c: cols[(Math.random() * cols.length) | 0]
+        })
+      }
+      if (reduce) { fxStill(); return }
+      if (!fxRaf) { fxLast = 0; fxRaf = requestAnimationFrame(fxTick) }
+    }
+    function salute () {
+      const w = window.innerWidth
+      const h = window.innerHeight
+      const spots = [[0.22, 0.32], [0.5, 0.22], [0.78, 0.34], [0.5, 0.42]]
+      if (reduce) {
+        spots.slice(0, 3).forEach(function (s) {
+          fxBurst(w * s[0], h * s[1], { n: 26, speed: 3.4, g: 0.01, colors: FX_COLORS, r: 2.1, life: 40, up: 0 })
+        })
+        return
+      }
+      spots.forEach(function (s, i) {
+        setTimeout(function () {
+          const last = i === spots.length - 1
+          fxBurst(
+            w * (s[0] + (Math.random() - 0.5) * 0.06),
+            h * (s[1] + (Math.random() - 0.5) * 0.05),
+            last
+              ? { n: 58, speed: 6.2, g: 0.07, colors: FX_COLORS, r: 2.4 }
+              : { n: 38, speed: 5, g: 0.065, colors: FX_COLORS, r: 2.2 }
+          )
+        }, 50 + i * 230)
+      })
+    }
+
+    /* ───────── Снег: один canvas, до 90 хлопьев, пауза в фоне ───────── */
+    const snowCv = document.createElement('canvas')
+    snowCv.id = 'snow'
+    snowCv.setAttribute('aria-hidden', 'true')
+    document.body.insertBefore(snowCv, document.body.firstChild)
+    const sctx = snowCv.getContext('2d')
+    let SW = 0
+    let SH = 0
+    let flakes = []
+    let snowRaf = 0
+    let snowVis = true
+    let snowPrev = 0
+    let snowResizeT = 0
+    let blizzardUntil = 0
+    let snowRGB = '255,255,255'
+
+    function snowRecolor () {
+      const v = getComputedStyle(root).getPropertyValue('--snow-rgb').trim()
+      snowRGB = v || '255,255,255'
+      if (reduce) snowStill()
+    }
+    function snowBuild () {
+      const base = Math.round(Math.min(78, Math.max(34, (SW * SH) / 26000)))
+      const extra = 36
+      flakes = []
+      for (let i = 0; i < base + extra; i++) {
+        flakes.push({
+          x: Math.random() * SW,
+          y: Math.random() * SH,
+          r: 0.6 + Math.random() * 1.9,
+          vy: 0.28 + Math.random() * 0.8,
+          vx: -0.12 + Math.random() * 0.34,
+          ph: Math.random() * 6.2832,
+          sw: 0.12 + Math.random() * 0.42,
+          a: 0.28 + Math.random() * 0.55,
+          extra: i >= base
+        })
+      }
+    }
+    function snowResize () {
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      SW = Math.max(300, window.innerWidth)
+      SH = Math.max(300, window.innerHeight)
+      snowCv.width = Math.round(SW * dpr)
+      snowCv.height = Math.round(SH * dpr)
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      snowBuild()
+      if (reduce) snowStill()
+    }
+    function snowIsBlizzard () { return performance.now() < blizzardUntil }
+    // reduced-motion: статичные хлопья, без requestAnimationFrame
+    function snowStill () {
+      const bz = snowIsBlizzard()
+      sctx.clearRect(0, 0, SW, SH)
+      sctx.fillStyle = 'rgb(' + snowRGB + ')'
+      for (let i = 0; i < flakes.length; i++) {
+        const p = flakes[i]
+        if (p.extra && !bz) continue
+        sctx.globalAlpha = Math.min(1, p.a * (bz ? 0.95 : 0.85))
+        sctx.beginPath()
+        sctx.arc(p.x, p.y, p.r, 0, 6.2832)
+        sctx.fill()
+      }
+      sctx.globalAlpha = 1
+    }
+    function snowTick (now) {
+      if (!snowPrev) snowPrev = now
+      const k = Math.min(2.2, Math.max(0.25, (now - snowPrev) / 16.7))
+      snowPrev = now
+      const bz = snowIsBlizzard()
+      const wind = bz ? -1.15 : 0.18
+      const speed = bz ? 2.5 : 1
+      sctx.clearRect(0, 0, SW, SH)
+      sctx.fillStyle = 'rgb(' + snowRGB + ')'
+      for (let i = 0; i < flakes.length; i++) {
+        const p = flakes[i]
+        if (p.extra && !bz) continue
+        p.ph += 0.012 * k
+        p.x += (p.vx * speed + wind + Math.sin(p.ph) * p.sw) * k
+        p.y += p.vy * speed * k
+        if (p.y > SH + 8) { p.y = -8; p.x = Math.random() * SW }
+        if (p.x < -12) p.x = SW + 12
+        else if (p.x > SW + 12) p.x = -12
+        sctx.globalAlpha = Math.min(1, p.a * (bz ? 1 : 0.9))
+        sctx.beginPath()
+        sctx.arc(p.x, p.y, p.r * (bz ? 0.9 : 1), 0, 6.2832)
+        sctx.fill()
+      }
+      sctx.globalAlpha = 1
+      snowRaf = requestAnimationFrame(snowTick)
+    }
+    function snowStart () {
+      if (reduce || snowRaf || !snowVis || document.hidden) return
+      snowPrev = 0
+      snowRaf = requestAnimationFrame(snowTick)
+    }
+    function snowStop () {
+      if (snowRaf) cancelAnimationFrame(snowRaf)
+      snowRaf = 0
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          snowVis = e.isIntersecting
+          if (snowVis) snowStart()
+          else snowStop()
+        })
+      }, { threshold: 0 })
+      io.observe(snowCv)
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) snowStop()
+      else snowStart()
+    })
+    window.addEventListener('resize', function () {
+      clearTimeout(snowResizeT)
+      snowResizeT = setTimeout(snowResize, 150)
+    })
+    snowResize()
+    snowRecolor()
+    snowStart()
+    window.__snow = { recolor: snowRecolor, stop: snowStop }
+
+    /* ───────── Гирлянда под шапкой ───────── */
+    const bar = document.getElementById('topbar')
+    let garland = null
+    let garlandT = 0
+    function garlandLayout () {
+      if (!garland || !bar) return
+      const w = bar.clientWidth || window.innerWidth
+      const n = Math.max(7, Math.min(22, Math.round(w / 66)))
+      const old = garland.querySelectorAll('.ny-bulb')
+      for (let i = 0; i < old.length; i++) old[i].remove()
+      for (let i = 0; i < n; i++) {
+        const t = 0.035 + (i / (n - 1)) * 0.93
+        // та же квадратичная кривая, что у нити: M0 1 Q 50 30 100 1
+        const y = (1 - t) * (1 - t) * 1 + 2 * t * (1 - t) * 30 + t * t * 1
+        const b = document.createElement('i')
+        b.className = 'ny-bulb'
+        b.style.left = (t * 100).toFixed(2) + '%'
+        b.style.top = ((y / 30) * 100).toFixed(2) + '%'
+        b.style.setProperty('--c', BULB_COLORS[i % BULB_COLORS.length])
+        b.style.setProperty('--t', ((i * 0.37) % 2.2).toFixed(2) + 's')
+        garland.appendChild(b)
+      }
+    }
+    if (bar) {
+      garland = document.createElement('div')
+      garland.className = 'ny-garland'
+      garland.setAttribute('aria-hidden', 'true')
+      garland.innerHTML = '<svg class="ny-wire" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1 Q 50 30 100 1" vector-effect="non-scaling-stroke"/></svg>'
+      bar.appendChild(garland)
+      garlandLayout()
+      window.addEventListener('resize', function () {
+        clearTimeout(garlandT)
+        garlandT = setTimeout(garlandLayout, 150)
+      })
+    }
+
+    /* ───────── Бейдж «С Новым годом!» и отсчёт дней ───────── */
+    function pluralDays (n) {
+      const a = n % 10
+      const b = n % 100
+      if (a === 1 && b !== 11) return n + ' день'
+      if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return n + ' дня'
+      return n + ' дней'
+    }
+    function daysToNewYear () {
+      const now = new Date()
+      if (now.getMonth() === 0) return 0 // после 1 января не показываем
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+      return Math.round((new Date(now.getFullYear() + 1, 0, 1) - today) / 86400000)
+    }
+    ;(function addChip () {
+      const copy = document.querySelector('.hero-copy')
+      const facts = copy && copy.querySelector('.facts')
+      if (!copy || !facts) return
+      const d = daysToNewYear()
+      const chip = document.createElement('p')
+      chip.className = 'ny-chip'
+      chip.innerHTML =
+        '<svg class="ny-chip-tree" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 17 9.5h-3.1l4.1 5.5h-2.8l4.3 5.6H4.5l4.3-5.6H6l4.1-5.5H7L12 2.5Z" fill="currentColor"/><path d="M10.8 20.6h2.4V23h-2.4z" fill="currentColor"/></svg>' +
+        '<span>С Новым годом!</span>' +
+        (d > 0 ? '<span class="ny-count">· до Нового года ' + pluralDays(d) + '</span>' : '')
+      copy.insertBefore(chip, facts)
+    })()
+
+    /* ───────── Ёлочка в подвале (и пасхалка с огоньками) ───────── */
+    ;(function addFooterTree () {
+      const copy = document.querySelector('.foot-copy')
+      if (!copy) return
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'ny-tree'
+      btn.setAttribute('aria-label', 'Ёлочка')
+      btn.innerHTML =
+        '<svg viewBox="0 0 40 46" aria-hidden="true">' +
+        '<path class="ny-tstar" d="M20 0.8l1.9 4.1 4.4.6-3.2 3.1.8 4.4L20 10.9l-3.9 2.1.8-4.4-3.2-3.1 4.4-.6z"/>' +
+        '<path class="ny-tbody" d="M20 12.6 27.6 22h-4.2L30 31.2h-4.6L32 40.4H8l6.6-9.2H10L16.6 22h-4.2z"/>' +
+        '<rect class="ny-ttrunk" x="18" y="40.2" width="4" height="4.8" rx="1.2"/>' +
+        '<circle class="ny-tdot d1" cx="20" cy="25.4" r="1.7"/>' +
+        '<circle class="ny-tdot d2" cx="16.2" cy="33.8" r="1.7"/>' +
+        '<circle class="ny-tdot d3" cx="23.8" cy="34.4" r="1.7"/>' +
+        '<circle class="ny-tdot d4" cx="20" cy="31" r="1.6"/>' +
+        '<circle class="ny-tdot d5" cx="20" cy="38.4" r="1.8"/>' +
+        '</svg>'
+      copy.appendChild(btn)
+      let litT = 0
+      btn.addEventListener('click', function () {
+        btn.classList.remove('ny-lit')
+        void btn.offsetWidth
+        btn.classList.add('ny-lit')
+        const r = btn.getBoundingClientRect()
+        fxBurst(r.left + r.width / 2, r.top + r.height / 3, { n: 16, speed: 2.6, g: 0.04, colors: FX_COLORS, r: 1.8, life: 24 })
+        clearTimeout(litT)
+        litT = setTimeout(function () { btn.classList.remove('ny-lit') }, 4200)
+      })
+    })()
+
+    /* ───────── Пасхалка: 5 быстрых кликов по логотипу ───────── */
+    const logo = document.querySelector('#topbar .brand-mark')
+    let logoTaps = 0
+    let logoAt = 0
+    if (logo) {
+      logo.addEventListener('click', function (ev) {
+        const now = Date.now()
+        if (now - logoAt > 900) logoTaps = 0
+        logoTaps++
+        logoAt = now
+        if (logoTaps >= 5) {
+          logoTaps = 0
+          ev.preventDefault()
+          ev.stopPropagation()
+          salute()
+          toast('С Новым годом!', 3200)
+        }
+      })
+    }
+
+    /* ───────── Пасхалка: клик по «∞» в фактах hero ───────── */
+    const infDt = Array.prototype.filter.call(document.querySelectorAll('.facts dt'), function (el) {
+      return el.textContent.trim() === '∞'
+    })[0]
+    if (infDt) {
+      let infT = 0
+      infDt.classList.add('ny-inf')
+      infDt.addEventListener('click', function () {
+        infDt.classList.add('ny-snowman')
+        infDt.textContent = '☃'
+        const r = infDt.getBoundingClientRect()
+        fxBurst(r.left + r.width / 2, r.top + r.height / 2, { n: 14, speed: 2.2, g: 0.035, colors: ['#ffffff', '#cfe3f5', '#f2b378'], r: 1.7, life: 24, up: 0.4 })
+        clearTimeout(infT)
+        infT = setTimeout(function () {
+          infDt.classList.remove('ny-snowman')
+          infDt.textContent = '∞'
+        }, 2800)
+      })
+    }
+
+    /* ───────── Пасхалка: зелёные точки-огоньки ───────── */
+    Array.prototype.forEach.call(document.querySelectorAll('.hn-dot, .tip-dot'), function (dot) {
+      let dotT = 0
+      dot.addEventListener('click', function (ev) {
+        ev.preventDefault()
+        ev.stopPropagation()
+        const r = dot.getBoundingClientRect()
+        fxBurst(r.left + r.width / 2, r.top + r.height / 2, { n: 12, speed: 2.2, g: 0.05, colors: ['#f2b378', '#e8c76a', '#5f8f88', '#8b7aa8', '#ffffff'], r: 1.7, life: 22, up: 0.6 })
+        dot.classList.remove('ny-ball')
+        void dot.offsetWidth
+        dot.classList.add('ny-ball')
+        clearTimeout(dotT)
+        dotT = setTimeout(function () { dot.classList.remove('ny-ball') }, 1800)
+      })
+    })
+
+    /* ───────── Пасхалка: слово «снег» (и «ура») с клавиатуры ───────── */
+    let wordBuf = ''
+    let wordAt = 0
+    let blizzardT = 0
+    function startBlizzard (ms) {
+      ms = ms || 10000
+      blizzardUntil = performance.now() + ms
+      root.classList.add('ny-blizzard')
+      clearTimeout(blizzardT)
+      blizzardT = setTimeout(function () {
+        blizzardUntil = 0
+        root.classList.remove('ny-blizzard')
+        if (reduce) snowStill()
+      }, ms)
+      if (reduce) snowStill()
+      toast('Метель!', 2600)
+    }
+    window.addEventListener('keydown', function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return
+      const t = ev.target
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
+      if (!ev.key || ev.key.length !== 1) return
+      const now = Date.now()
+      if (now - wordAt > 1500) wordBuf = ''
+      wordAt = now
+      wordBuf = (wordBuf + ev.key.toLowerCase()).slice(-10)
+      if (wordBuf.slice(-4) === 'снег' || wordBuf.slice(-4) === 'snow') {
+        wordBuf = ''
+        startBlizzard(10000)
+      } else if (wordBuf.slice(-3) === 'ура') {
+        wordBuf = ''
+        salute()
+        toast('Ура! С Новым годом!', 2800)
+      }
+    })
+
+    window.__ny = { active: true, toast: toast, blizzard: startBlizzard, salute: salute }
   }
 
 })()
