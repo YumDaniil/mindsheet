@@ -33,10 +33,12 @@
      лишнее прокручивает сама .settings-pane. */
   /* 2.16 (§4.1): окно было 50vw×50vh — для «Темы» оставалась пустая
      нижняя половина. Уменьшили до 620×420 (панель по-прежнему скроллится). */
-  width: min(620px, calc(100vw - 32px));
-  height: min(420px, calc(100vh - 120px));
-  min-width: 460px;
-  min-height: 300px;
+  /* 2.32: окно настроек занимает почти весь экран - небольшие поля от краёв
+     (совпадают с padding #settings: 16px по бокам, 12px сверху и снизу). */
+  width: calc(100vw - 32px);
+  height: calc(100vh - 24px);
+  min-width: 0;
+  min-height: 0;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 24px);
   box-sizing: border-box;
@@ -663,4 +665,14 @@ kbd {
   display: block;
   min-height: 16px;
   margin-top: 8px;
+}
+
+/* 2.32: окно настроек стало почти во весь экран - на широких окнах
+   содержимое панели идёт колонкой по центру (не шире 860px), чтобы
+   не прилипало к левому краю и справа не оставалось пустоты. */
+@media (min-width: 1000px) {
+  .settings-pane {
+    padding-left: max(28px, calc((100% - 860px) / 2));
+    padding-right: max(28px, calc((100% - 860px) / 2));
+  }
 }
