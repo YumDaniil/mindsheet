@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности - MindSheet</title>
+<meta name="description" content="Политика конфиденциальности MindSheet: какие данные собираются, зачем, где хранятся и как их удалить.">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.policy{padding:124px 0 64px}
+.policy h1{margin:0 0 12px; font-size:clamp(34px, 4.6vw, 58px); line-height:1.05; letter-spacing:-.015em}
+.policy-date{margin:0 0 36px; color:var(--muted); font-size:14px}
+.policy h2{margin:38px 0 12px; font-size:clamp(20px, 2.2vw, 27px); line-height:1.2}
+.policy p, .policy li{color:var(--muted); font-size:16.5px; line-height:1.65}
+.policy p{margin:0 0 12px}
+.policy ul{margin:0 0 12px; padding-left:22px}
+.policy li{margin:0 0 6px}
+.policy b{color:var(--ink); font-weight:700}
+.policy a{color:var(--amber-2)}
+.policy-box{border:1px solid var(--line); border-radius:18px; padding:18px 22px; background:var(--panel); margin:18px 0 26px}
+.policy-box p:last-child{margin:0}
+.policy-back{margin-top:42px}
+@media (max-width:700px){
+  .policy{padding-top:96px}
+  .policy h2{margin-top:28px}
+}
+</style>
+<script>
+  try { var t = localStorage.getItem('mindsheet.site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch (_) {}
+</script>
+<!-- ВАЖНО: счётчик Яндекс.Метрики (id 116143059) - НЕ УДАЛЯТЬ при правках сайта -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116143059', 'ym');
+
+    ym(116143059, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/116143059" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="/" aria-label="MindSheet - на главную">
+    <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="27" height="27" rx="8.5" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M9 16h6.5c3.6 0 3.8-5 8.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M9 16c4 0 5 5 10 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="9" cy="16" r="2.2" fill="currentColor"/>
+    </svg>
+    <span class="brand-name">MindSheet</span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="/#showcase">Приложение</a>
+    <a href="/#features">Возможности</a>
+    <a href="/#sync">Синхронизация</a>
+  </nav>
+  <div class="top-actions">
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Переключить светлую и тёмную тему">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="icon-btn gh-btn" href="https://github.com/YumDaniil/mindsheet" target="_blank" rel="noopener" aria-label="MindSheet на GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+    </a>
+    <a class="btn btn-sm btn-primary" href="/#download">Скачать</a>
+  </div>
+</header>
+
+<main class="policy">
+  <div class="wrap">
+    <p class="eyebrow">Документы</p>
+    <h1>Политика конфиденциальности</h1>
+    <p class="policy-date">Действует с 28 декабря 2026 года · версия 1.0</p>
+
+    <p>Эта политика описывает, какие данные MindSheet получает, зачем они нужны, где хранятся и как их удалить. Она относится к приложению MindSheet для macOS, Windows и Linux, к веб-версии <a href="https://mindsheet.ru/work/">mindsheet.ru/work</a> и к сайту <a href="https://mindsheet.ru/">mindsheet.ru</a>. Пользуясь MindSheet, вы соглашаетесь с этой политикой.</p>
+
+    <h2>1. Какие данные мы обрабатываем</h2>
+    <p><b>Аккаунт</b> (только если вы его создали):</p>
+    <ul>
+      <li>ник и хэш пароля (scrypt - сам пароль не хранится);</li>
+      <li>соль шифрования и ключ данных, обёрнутый вашим паролем и кодом восстановления;</li>
+      <li>хэш кода восстановления и дата регистрации.</li>
+    </ul>
+    <p><b>Устройства и сессии:</b></p>
+    <ul>
+      <li>случайный идентификатор устройства и его имя (например, «MacBook Pro - Даниил» или «Браузер · Chrome»);</li>
+      <li>хэш токена сессии, время входа и последней активности; сессия действует 180 дней.</li>
+    </ul>
+    <p><b>Синхронизация:</b></p>
+    <ul>
+      <li>пути файлов (<code>maps/…</code>, <code>trash/…</code>, <code>library.json</code>), номер ревизии, SHA-256, размер, время изменения, устройство-автор и признак удаления;</li>
+      <li>содержимое карт - только в зашифрованном виде (AES-256-GCM). Ключ данных выводится из вашего пароля на устройстве и на сервер не передаётся.</li>
+    </ul>
+    <p><b>Технические данные:</b></p>
+    <ul>
+      <li>IP-адрес и время запросов - в памяти для ограничения попыток входа и кратковременно в журналах веб-сервера;</li>
+      <li>резервные копии базы сервера делаются ежедневно и хранятся 7 дней.</li>
+    </ul>
+    <p><b>Сайт:</b></p>
+    <ul>
+      <li>Яндекс.Метрика (id 116143059): cookie, Вебвизор, карта кликов - для статистики посещений; эти данные обрабатывает ООО «Яндекс» по своим правилам;</li>
+      <li>выбранная тема сайта - в localStorage браузера.</li>
+    </ul>
+    <p><b>Веб-версия:</b></p>
+    <ul>
+      <li>до входа в аккаунт карты и настройки хранятся только в этом браузере (IndexedDB и localStorage) и никуда не отправляются;</li>
+      <li>после входа - синхронизируются как обычные данные аккаунта.</li>
+    </ul>
+    <p><b>ИИ-помощник:</b></p>
+    <ul>
+      <li>запросы уходят напрямую выбранному вами сервису по вашему API-ключу; ключи ИИ на сервере MindSheet не хранятся и не синхронизируются.</li>
+    </ul>
+
+    <h2>2. Чего мы не собираем</h2>
+    <p>Почту, телефон, имя, геолокацию, содержимое карт в открытом виде и ключи ИИ.</p>
+
+    <h2>3. Зачем мы обрабатываем данные</h2>
+    <ul>
+      <li>работа аккаунта и синхронизация карт, корзины, папок и библиотеки между устройствами;</li>
+      <li>защита от злоупотреблений: ограничение попыток входа и лимиты размера файлов;</li>
+      <li>статистика посещений сайта;</li>
+      <li>ответы на ваши обращения.</li>
+    </ul>
+
+    <h2>4. Где и как хранятся данные</h2>
+    <ul>
+      <li>сервер синхронизации расположен в Российской Федерации;</li>
+      <li>на устройстве - локальные файлы приложения (или данные браузера);</li>
+      <li>на сервере - только шифртекст файлов, ревизии, размеры и время, данные аккаунта и сессий.</li>
+    </ul>
+
+    <h2>5. Сроки хранения и удаление</h2>
+    <ul>
+      <li>данные хранятся, пока существует аккаунт;</li>
+      <li>выйти из аккаунта можно в любой момент; чтобы удалить аккаунт и все данные, напишите нам - мы удалим аккаунт, сессии, файлы и шифртексты;</li>
+      <li>резервные копии хранятся 7 дней, после чего тоже удаляются;</li>
+      <li>без аккаунта данные веб-версии удаляются очисткой данных сайта в браузере, данные приложения - удалением его папки данных.</li>
+    </ul>
+
+    <h2>6. Ваши права</h2>
+    <p>Вы можете запросить доступ к своим данным, их исправление или удаление, а также отозвать согласие на обработку. Напишите через <a href="https://github.com/YumDaniil/mindsheet/issues" target="_blank" rel="noopener">GitHub Issues</a> или через контакты на сайте - ответим в течение 10 рабочих дней.</p>
+
+    <h2>7. Изменения политики</h2>
+    <p>Политика может меняться. Новая версия публикуется на этой странице с новой датой.</p>
+
+    <div class="policy-box">
+      <p>Дата публикации: 28 декабря 2026 года. Версия 1.0.</p>
+    </div>
+
+    <p class="policy-back"><a class="btn btn-ghost btn-lg" href="/">На главную</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="27" height="27" rx="8.5" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M9 16h6.5c3.6 0 3.8-5 8.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M9 16c4 0 5 5 10 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="9" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+      <span>MindSheet - карты мыслей, которые всегда под рукой.</span>
+    </div>
+    <nav class="foot-nav" aria-label="Подвал">
+      <a href="/#features">Возможности</a>
+      <a href="/#sync">Синхронизация</a>
+      <a href="/#download">Скачать</a>
+      <a href="/policy/">Политика</a>
+      <a href="https://github.com/YumDaniil/mindsheet" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap foot-copy">© 2026 MindSheet</div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('themeBtn')
+    if (!btn) return
+    btn.addEventListener('click', function () {
+      var root = document.documentElement
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light'
+      root.dataset.theme = next
+      try { localStorage.setItem('mindsheet.site.theme', next) } catch (_) {}
+    })
+  })()
+</script>
+
+</body>
+</html>
