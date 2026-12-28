@@ -717,3 +717,25 @@ html.ny .hn-dot, html.ny .tip-dot{cursor:pointer; position:relative; transition:
 .reduce .ny-bulb, .reduce .ny-tdot, .reduce .mi-star, .reduce .ny-ball,
 .reduce .ny-snowman, .reduce .ny-tree, .reduce .ny-toast{animation:none !important}
 .reduce .ny-toast, .reduce .ny-tree, .reduce .hn-dot, .reduce .tip-dot{transition:none !important}
+
+/* ───────── Пробуй прямо тут (CTA под живой картой) ───────── */
+.try{padding-top:0}
+.try-band{
+  position:relative; overflow:hidden; isolation:isolate;
+  display:flex; align-items:center; justify-content:space-between; gap:clamp(20px, 4vw, 56px);
+  padding:clamp(26px, 3.4vw, 46px); border:1px solid var(--line); border-radius:26px;
+  background:radial-gradient(90% 170% at 100% 0%, rgba(212,136,74,.16), transparent 58%), var(--panel);
+}
+.try-band::after{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(60% 130% at 0% 100%, rgba(95,143,136,.13), transparent 62%);
+}
+.try-copy{max-width:64ch}
+.try-copy .eyebrow{margin-bottom:10px}
+.try-copy h2{margin:0 0 12px; font-size:clamp(30px, 3.6vw, 46px)}
+.try-copy .sub{margin:0; font-size:clamp(15px, 1.4vw, 17.5px)}
+.try-band .btn{flex:none}
+@media (max-width:760px){
+  .try-band{flex-direction:column; align-items:flex-start}
+  .try-band .btn{width:100%}
+}
