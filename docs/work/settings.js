@@ -31,6 +31,15 @@ import { renderFormatPane, bindFormatPane, syncFormatPane } from './format-setti
 const ICON = (paths) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
   'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'
 
+/* 2.32: знак MindSheet - как на сайте (site/index.html .brand-mark, site/favicon.svg).
+   Цвет - currentColor, поэтому работает в светлой и тёмной теме. */
+const BRAND_MARK_SVG = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">' +
+  '<rect x="2.5" y="2.5" width="27" height="27" rx="8.5" stroke="currentColor" stroke-width="2.2"/>' +
+  '<path d="M9 16h6.5c3.6 0 3.8-5 8.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+  '<path d="M9 16c4 0 5 5 10 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+  '<circle cx="9" cy="16" r="2.2" fill="currentColor"/>' +
+  '</svg>'
+
 const iconTheme = ICON('<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v16.4"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/>')
 const iconFormat = ICON('<path d="M4 7h5"/><path d="M13 7h7"/><circle cx="11" cy="7" r="1.8"/><path d="M4 12h9"/><path d="M17 12h3"/><circle cx="15" cy="12" r="1.8"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="1.8"/>')
 const iconLayout = ICON('<rect x="3.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="6" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="6" rx="1.6"/>')
@@ -876,7 +885,7 @@ export function initSettings(opts) {
       '<h2 class="settings-h">О программе</h2>',
       '<div class="settings-about-brand">',
       /* 1.14: знак вместо нарисованного треугольника */
-      '  <span class="settings-about-logo" aria-hidden="true">M</span>',
+      '  <span class="settings-about-logo" aria-hidden="true">' + BRAND_MARK_SVG + '</span>',
       '  <div>',
       '    <div class="settings-about-name">MindSheet</div>',
       '    <div class="settings-caption">версия ' + APP_VERSION + ' · движок mind-map ' + ENGINE_VERSION + '</div>',

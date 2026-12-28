@@ -139,12 +139,19 @@
   font-weight: 600;
   letter-spacing: .02em;
 }
+/* 2.32: знак MindSheet - как на сайте (site/index.html .brand-mark).
+   Цвет - currentColor, поэтому работает в светлой и тёмной теме. */
 .br-brand-mark {
-  width: 16px;
-  height: 16px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, var(--amber), var(--teal));
-  opacity: .85;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--amber);
+}
+.br-brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* пункты: высота 34, радиус 8, отступ 10 */

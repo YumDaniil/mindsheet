@@ -20,6 +20,15 @@ const FILTER_KEY = 'mindsheet.browserfilter'
 const PANEL_KEY = 'mindsheet.browser.panel'
 const EDGE_DELAY = 120   // мс — «навёл на левый край» не срабатывает от случайного движения
 
+/* 2.32: знак MindSheet - как на сайте (site/index.html .brand-mark, site/favicon.svg).
+   Цвет - currentColor, поэтому работает в светлой и тёмной теме. */
+const BRAND_MARK_SVG = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">' +
+  '<rect x="2.5" y="2.5" width="27" height="27" rx="8.5" stroke="currentColor" stroke-width="2.2"/>' +
+  '<path d="M9 16h6.5c3.6 0 3.8-5 8.5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+  '<path d="M9 16c4 0 5 5 10 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+  '<circle cx="9" cy="16" r="2.2" fill="currentColor"/>' +
+  '</svg>'
+
 export const SECTIONS = {
   all: { key: 'all', label: 'Все карты', title: 'Все карты' },
   recent: { key: 'recent', label: 'Недавние', title: 'Недавние' },
@@ -1214,7 +1223,9 @@ function build() {
 
   if (!side.querySelector('.br-brand')) {
     const logo = el('div', 'br-brand')
-    logo.appendChild(el('span', 'br-brand-mark', ''))
+    const mark = el('span', 'br-brand-mark', '')
+    mark.innerHTML = BRAND_MARK_SVG
+    logo.appendChild(mark)
     logo.appendChild(el('span', 'br-brand-name', 'MindSheet'))
     const nav = side.querySelector('.br-nav')
     if (nav) side.insertBefore(logo, nav)
