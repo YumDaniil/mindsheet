@@ -1463,4 +1463,49 @@
     window.__ny = { active: true, toast: toast, blizzard: startBlizzard, salute: salute }
   }
 
+  /* ───────── Отсчёт до релиза: 1 января 2027, 12:00 (МСК) ───────── */
+  ;(function initCountdown () {
+    const timer = document.getElementById('cdTimer')
+    if (!timer) return
+    const done = document.getElementById('cdDone')
+    const target = Date.parse('2027-01-01T12:00:00+03:00')
+    const el = {
+      d: document.getElementById('cdD'), h: document.getElementById('cdH'),
+      m: document.getElementById('cdM'), s: document.getElementById('cdS')
+    }
+    const lab = {
+      d: document.getElementById('cdLd'), h: document.getElementById('cdLh'),
+      m: document.getElementById('cdLm'), s: document.getElementById('cdLs')
+    }
+    const words = {
+      d: ['день', 'дня', 'дней'], h: ['час', 'часа', 'часов'],
+      m: ['минута', 'минуты', 'минут'], s: ['секунда', 'секунды', 'секунд']
+    }
+    function plural (n, f) {
+      const a = n % 10, b = n % 100
+      if (a === 1 && b !== 11) return f[0]
+      if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return f[1]
+      return f[2]
+    }
+    function pad (n) { return n < 10 ? '0' + n : String(n) }
+    let iv = null
+    function tick () {
+      const left = target - Date.now()
+      if (left <= 0) {
+        if (iv) { clearInterval(iv); iv = null }
+        timer.hidden = true
+        if (done) done.hidden = false
+        return false
+      }
+      const t = Math.floor(left / 1000)
+      const vals = { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 }
+      for (const k in vals) {
+        el[k].textContent = k === 'd' ? String(vals[k]) : pad(vals[k])
+        lab[k].textContent = plural(vals[k], words[k])
+      }
+      return true
+    }
+    if (tick()) iv = setInterval(tick, 1000)
+  })()
+
 })()
