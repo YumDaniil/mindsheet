@@ -305,10 +305,18 @@ export function save(patch) {
  * @param {'light'|'dark'|'system'} mode
  * @returns {'light'|'dark'} резолвнутая схема
  */
+let themeFadeTimer = null
+
 export function applyTheme(mode) {
   const m = THEME_MODES.includes(mode) ? mode : 'system'
   const scheme = resolveTheme(m)
   const html = document.documentElement
+  /* 2.32: плавная смена темы - на ~0.38 с включаем переходы цвета (CSS html.theme-fade) */
+  if (html.dataset.theme && html.dataset.theme !== scheme) {
+    html.classList.add('theme-fade')
+    clearTimeout(themeFadeTimer)
+    themeFadeTimer = setTimeout(() => html.classList.remove('theme-fade'), 380)
+  }
   html.dataset.theme = scheme
   html.dataset.themeMode = m
   html.style.colorScheme = scheme

@@ -921,9 +921,32 @@ export function initSettings(opts) {
     })
   }
 
+  /* 2.32: каждый раздел (h2.settings-h и всё до следующего h2) - в карточку
+     section.settings-sect. Узлы не клонируются, id и обработчики остаются. */
+  function wrapSections() {
+    const nodes = [...paneEl.childNodes]
+    if (!nodes.some(n => n.nodeType === 1 && n.classList.contains('settings-h'))) return
+    const frag = document.createDocumentFragment()
+    let cur = null
+    nodes.forEach(n => {
+      if (n.nodeType === 1 && n.classList.contains('settings-h')) {
+        cur = document.createElement('section')
+        cur.className = 'settings-sect'
+        cur.appendChild(n)
+        frag.appendChild(cur)
+      } else if (cur) {
+        cur.appendChild(n)
+      } else if (n.nodeType === 1 || (n.textContent || '').trim()) {
+        frag.appendChild(n)
+      }
+    })
+    paneEl.appendChild(frag)
+  }
+
   function renderPane() {
     paneEl.innerHTML = (PANES[activeTab] || paneTheme)()
     paneEl.dataset.tab = activeTab
+    wrapSections()
     bindPane()
     requestAnimationFrame(updateScrollHint)
   }

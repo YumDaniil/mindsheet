@@ -1051,7 +1051,11 @@ html.is-presenting #mini-map {
   from { opacity: 0; transform: translateY(10px) scale(.995); }
   to   { opacity: 1; transform: none; }
 }
-#editor:not([hidden]) { animation: msScreenIn .34s var(--ease) both; }
+/* Редактору - только прозрачность: transform (scale .995) менял
+   getBoundingClientRect, движок мерил холст по анимированному размеру и
+   уходил в бесконечный resize. Обзору transform не мешает. */
+@keyframes msScreenFade { from { opacity: 0; } to { opacity: 1; } }
+#editor:not([hidden]) { animation: msScreenFade .3s var(--ease) both; }
 #browser:not([hidden]) { animation: msScreenIn .26s var(--ease) both; }
 
 /* Нажатие у кнопок обзора и дока: лёгкое «вдавливание» */
@@ -1062,3 +1066,52 @@ html.is-presenting #mini-map {
 @media (prefers-reduced-motion: reduce) {
   #editor:not([hidden]), #browser:not([hidden]) { animation: none; }
 }
+
+
+/* ═════════════ 2.32, этап 6: стекло, свечения полотна, плавная смена темы ═════════════ */
+
+/* Стеклянные меню и окно настроек: полупрозрачная панель + размытие, радиусы побольше */
+html .br-menu, html .strip-menu, html .export-menu, html .chat-menu, html .settings-card {
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+}
+html .br-menu, html .strip-menu, html .export-menu { border-radius: 14px; }
+
+/* Свечения на полотне (как в hero сайта): янтарь справа сверху, бирюза слева снизу.
+   ::before у #map лежит над фоном контейнера и под svg карты, клики не ловит. */
+#map::before {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 88% 8%, rgba(212, 136, 74, .12), transparent 70%),
+    radial-gradient(50% 50% at 6% 96%, rgba(95, 143, 136, .10), transparent 70%);
+}
+html[data-theme="light"] #map::before {
+  background:
+    radial-gradient(60% 55% at 88% 8%, rgba(212, 136, 74, .09), transparent 70%),
+    radial-gradient(50% 50% at 6% 96%, rgba(95, 143, 136, .07), transparent 70%);
+}
+
+/* Плавная смена темы: класс theme-fade вешает settings-state.js на ~0.38 с.
+   #map исключён: у него инлайн-фон от движка, там переход «залипал». */
+html.theme-fade *:not(#map) {
+  transition: background-color .32s ease, color .32s ease, border-color .32s ease,
+              box-shadow .32s ease, fill .32s ease, stroke .32s ease !important;
+}
+html.theme-fade #map, html.theme-fade #map * { transition: none !important; }
+
+/* Настройки: разделы - карточки (обёртка .settings-sect из settings.js) */
+.settings-sect {
+  margin: 0 0 14px;
+  padding: 18px 20px 4px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--panel) 55%, transparent);
+}
+.settings-sect > .settings-h:first-child { margin-top: 0; }
+
+/* Переключатели-сегменты: мягче переход и лёгкий подъём активного */
+.settings-seg { transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease), transform .15s var(--ease); }
+.settings-seg:active { transform: scale(.97); }
