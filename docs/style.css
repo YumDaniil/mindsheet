@@ -454,7 +454,7 @@ kbd{
     radial-gradient(720px 320px at 50% 0%, rgba(212,136,74,.16), transparent 70%),
     linear-gradient(180deg, rgba(255,255,255,.03), transparent 60%);
 }
-.dl-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:10px; text-align:left}
+.dl-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:10px; text-align:left}
 .dl-card{
   display:flex; flex-direction:column; gap:2px; padding:20px 18px;
   border:1px solid var(--line); border-radius:18px; text-decoration:none; color:var(--ink);
