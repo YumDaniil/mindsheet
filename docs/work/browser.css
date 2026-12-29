@@ -719,3 +719,66 @@
    hidden против такого правила не работает — гасим явно. */
 #editor[hidden] { display: none !important; }
 #editor { position: absolute; inset: 0; }
+
+
+/* ═════════════ 2.32, этап 2: обзор - заголовки, карточки, пустое состояние ═════════════ */
+
+/* Заголовки - Playfair, как на сайте */
+.br-head h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -.01em;
+}
+.br-empty-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -.01em;
+}
+
+/* Карточка: подъём, янтарная обводка и мягкая тень при наведении */
+.br-thumb {
+  transition: transform .25s var(--ease), box-shadow .3s, border-color .3s;
+}
+.br-card:hover .br-thumb {
+  transform: translateY(-3px);
+  border-color: rgba(212, 136, 74, .45);
+  box-shadow: var(--menu-shadow), 0 14px 30px -16px rgba(212, 136, 74, .35);
+}
+.br-card:active .br-thumb { transform: translateY(-1px) scale(.99); }
+
+/* Пустое состояние: главная кнопка - янтарный градиент с бликом, тёмный текст */
+.br-empty-btn {
+  position: relative;
+  overflow: hidden;
+  height: 38px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f0b070, #d4884a 55%, #b5723a);
+  color: var(--on-amber);
+  font-weight: 700;
+  font-size: 13.5px;
+  box-shadow: 0 10px 26px -12px rgba(212, 136, 74, .65), inset 0 1px 0 rgba(255, 255, 255, .3);
+  transition: transform .25s var(--ease), box-shadow .3s, filter .3s;
+}
+.br-empty-btn::after {
+  content: "";
+  position: absolute; top: 0; left: -70%;
+  width: 44%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-18deg);
+  transition: left .7s var(--ease);
+  pointer-events: none;
+}
+.br-empty-btn:hover {
+  filter: none;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -12px rgba(212, 136, 74, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.br-empty-btn:hover::after { left: 130%; }
+.br-empty-btn:active { transform: translateY(0) scale(.99); }
+
+@media (prefers-reduced-motion: reduce) {
+  .br-thumb, .br-empty-btn, .br-empty-btn::after { transition: none; }
+}
