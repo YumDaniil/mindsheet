@@ -55,6 +55,18 @@ window.__prismCheckEngine = () => {
   return engineChecked
 }
 
+/* 2.32: прелоадер (ключ на экране не меньше 0.7 с, потом гаснет) */
+let plShownAt = Date.now()
+function hidePreloader() {
+  const el = document.getElementById('ms-pl')
+  if (!el || el.classList.contains('is-done')) return
+  const wait = Math.max(0, 700 - (Date.now() - plShownAt))
+  setTimeout(() => {
+    el.classList.add('is-done')
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el) }, 600)
+  }, wait)
+}
+
 function start() {
   // Обзор и редактор — один модуль маршрутов; редактор он поднимет сам.
   import('./router.js')
@@ -62,13 +74,18 @@ function start() {
       const router = mod.default || mod.router
       window.__router = router
       /* 1.15: start() асинхронный — сначала файловое хранилище */
-      return Promise.resolve(router.start()).catch(err => {
-        console.error('[MindSheet] router.start упал:', err)
-      })
+      return Promise.resolve(router.start())
+        .then(() => hidePreloader())
+        .catch(err => {
+          console.error('[MindSheet] router.start упал:', err)
+          hidePreloader()
+        })
     })
     .catch(err => {
       console.error('[MindSheet] router.js упал при загрузке:', err)
+      hidePreloader()
     })
+  setTimeout(hidePreloader, 2500)
 }
 
 if (document.readyState === 'loading') {

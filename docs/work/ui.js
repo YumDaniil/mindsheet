@@ -2858,8 +2858,26 @@ function boot() {
   window.__prism.uiReady = true
 }
 
+/* 2.32: карта рисуется шрифтом Manrope; движок меряет ширину подписей
+   по факту загрузки шрифта, поэтому ждём его до boot() (не дольше 1.5 с). */
+function bootWhenFonts() {
+  let started = false
+  const start = () => { if (!started) { started = true; boot() } }
+  try {
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('400 16px Manrope'),
+        document.fonts.load('700 16px Manrope')
+      ]).then(start, start)
+      setTimeout(start, 1500)
+      return
+    }
+  } catch (_) {}
+  start()
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', boot)
+  document.addEventListener('DOMContentLoaded', bootWhenFonts)
 } else {
-  boot()
+  bootWhenFonts()
 }

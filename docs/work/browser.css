@@ -782,3 +782,11 @@
 @media (prefers-reduced-motion: reduce) {
   .br-thumb, .br-empty-btn, .br-empty-btn::after { transition: none; }
 }
+
+
+/* ───────────── 2.32, этап 4: появление пустого состояния ───────────── */
+.br-empty { animation: brEmptyIn .5s var(--ease) both; }
+@keyframes brEmptyIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .br-empty { animation: none; }
+}

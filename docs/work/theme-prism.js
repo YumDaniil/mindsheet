@@ -283,10 +283,12 @@ export const METRICS = {
 }
 
 /* Системный шрифт. Дефолт движка — «微软雅黑, Microsoft YaHei»: на macOS его нет,
-   canvas-замер ширины врёт → подпись обрезается. §3.2.4 требует system. */
+   canvas-замер ширины врёт → подпись обрезается. §3.2.4 требует system.
+   2.32: шрифт интерфейса и карты — Manrope (лежит файлами в fonts/); ui.js
+   ждёт его загрузку до boot(), иначе замер ширины шёл бы по запасному шрифту. */
 export const FONT =
-  '-apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif'
-export const FONT_DISPLAY = 'Georgia, "Iowan Old Style", "Palatino Linotype", "Palatino", serif'
+  '"Manrope", -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif'
+export const FONT_DISPLAY = '"Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Palatino", serif'
 export const FONT_MONO = 'ui-monospace, "SF Mono", Menlo, monospace'
 
 /* ─────────────────────────────────────────────────────────────
