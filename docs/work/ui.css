@@ -1,3 +1,96 @@
+/* ───────────── шрифты (2.32): Manrope и Playfair Display, файлами рядом,
+   без сети (приложение работает офлайн) ───────────── */
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/Manrope-400-800-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/Manrope-400-800-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/Manrope-400-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/Manrope-400-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-500-700-italic-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-500-700-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-500-700-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-500-700-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-500-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-500-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* MindSheet v1.7 — интерфейс в стиле Prism.
    Хром — плавающие слои поверх полотна (§3, §4.1, §4.2, §4.7, §8).
    Тёмная тема — §7: токены светлая/тёмная в --l-* / --d-*, режим на html[data-theme].
@@ -46,36 +139,37 @@ html, body { margin: 0; padding: 0; }
   --l-toast-bg: rgba(42, 39, 35, .92);
   --l-toast-ink: #f7f5f1;
 
-  /* тёмная (§7.1, §7.5) */
-  --d-bg0: #1a1917;
-  --d-bg1: #232120;
-  --d-bg2: #2c2a27;
-  --d-panel: #262421;
-  --d-panel-2: #302d2a;
-  --d-panel-3: #3a3632;
-  --d-amber: #d9945c;
-  --d-amber-ink: #e0a26e;
-  --d-teal: #7aa9a1;
-  --d-ink: #ebe7e0;
-  --d-ink-2: #9c968b;
-  --d-line: #3a3733;
-  --d-line-soft: #302e2b;
+  /* тёмная (§7.1, §7.5); 2.32: палитра как на сайте - тёплый почти чёрный фон,
+     янтарь #d4884a / #f2b378, тёплые линии rgba(244,238,228,.x) */
+  --d-bg0: #0e0c0a;
+  --d-bg1: #15120e;
+  --d-bg2: #1b1712;
+  --d-panel: #161512;
+  --d-panel-2: #1e1b17;
+  --d-panel-3: #262220;
+  --d-amber: #d4884a;
+  --d-amber-ink: #f2b378;
+  --d-teal: #5f8f88;
+  --d-ink: #f4eee4;
+  --d-ink-2: #a79d8e;
+  --d-line: #2a2724;
+  --d-line-soft: #1f1c19;
   --d-error: #d97762;
   --d-error-a12: rgba(217, 119, 98, .16);
-  /* 2.16: контраст (ПЛАН-v2.16 §4) */
-  --d-on-amber: #141210;        /* текст на янтаре: 6.9:1 (было #fff 2.5:1) */
-  --d-ink-meta: #b3aca0;        /* подписи/иконки: 7.1:1 на bg-1 (было 5.46:1) */
-  --d-card-ring: rgba(255, 255, 255, .26);
-  --d-swatch-ring: rgba(255, 255, 255, .42);
+  /* 2.16: контраст (ПЛАН-v2.16 §4); 2.32: пересчитано под палитру сайта */
+  --d-on-amber: #141210;        /* текст на янтаре: 6.6:1 */
+  --d-ink-meta: #b0a797;        /* подписи/иконки: 7.8:1 на bg-1 */
+  --d-card-ring: rgba(244, 238, 228, .26);
+  --d-swatch-ring: rgba(244, 238, 228, .42);
   --d-ink-tab: #d3cdc2;         /* иконки вкладок настроек: 10.1:1 */
-  --d-chrome-fill: rgba(255, 255, 255, .07);
-  --d-chrome-hover: rgba(255, 255, 255, .12);
-  --d-chrome-border: rgba(255, 255, 255, .10);
+  --d-chrome-fill: rgba(244, 238, 228, .07);
+  --d-chrome-hover: rgba(244, 238, 228, .12);
+  --d-chrome-border: rgba(244, 238, 228, .10);
   --d-chrome-shadow: 0 1px 2px rgba(0, 0, 0, .35);
   --d-menu-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .3);
   --d-scrim: rgba(0, 0, 0, .55);
-  --d-toast-bg: rgba(235, 231, 224, .94);
-  --d-toast-ink: #1a1917;
+  --d-toast-bg: rgba(244, 238, 228, .94);
+  --d-toast-ink: #0e0c0a;
 
   /* ── актуальные: светлая ── */
   --bg-0: var(--l-bg0);
@@ -113,8 +207,8 @@ html, body { margin: 0; padding: 0; }
      значения «залипал» (замерено: фон не менялся и через 550 мс). Тема
      переключается мгновенно. */
 
-  --font-body: -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-body: "Manrope", -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   --ease: cubic-bezier(.2, .8, .2, 1);
