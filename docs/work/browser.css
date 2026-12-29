@@ -790,3 +790,34 @@
 @media (prefers-reduced-motion: reduce) {
   .br-empty { animation: none; }
 }
+
+
+/* ═════════════ 2.32, этап 5: живость обзора ═════════════ */
+
+/* Карточки появляются каскадом (до 8 карточек, дальше - без задержки) */
+.br-grid > .br-card, .br-grid > .br-row { animation: brCardIn .42s var(--ease) both; }
+.br-grid > .br-card:nth-child(2), .br-grid > .br-row:nth-child(2) { animation-delay: .04s; }
+.br-grid > .br-card:nth-child(3), .br-grid > .br-row:nth-child(3) { animation-delay: .08s; }
+.br-grid > .br-card:nth-child(4), .br-grid > .br-row:nth-child(4) { animation-delay: .12s; }
+.br-grid > .br-card:nth-child(5), .br-grid > .br-row:nth-child(5) { animation-delay: .16s; }
+.br-grid > .br-card:nth-child(6), .br-grid > .br-row:nth-child(6) { animation-delay: .2s; }
+.br-grid > .br-card:nth-child(7), .br-grid > .br-row:nth-child(7) { animation-delay: .24s; }
+.br-grid > .br-card:nth-child(8), .br-grid > .br-row:nth-child(8) { animation-delay: .28s; }
+@keyframes brCardIn {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Скользящий янтарный индикатор активного раздела слева (двигает browser.js) */
+.br-nav { position: relative; }
+.br-nav-ind {
+  position: absolute; left: 0; top: 0; width: 3px; height: 18px;
+  border-radius: 3px; background: var(--amber);
+  opacity: 0; pointer-events: none;
+  transition: transform .28s var(--ease), opacity .2s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br-grid > .br-card, .br-grid > .br-row { animation: none; }
+  .br-nav-ind { transition: none; }
+}

@@ -1040,3 +1040,25 @@ html.is-presenting #mini-map {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+
+
+/* ═════════════ 2.32, этап 5: переходы экранов и отклик на нажатие ═════════════ */
+
+/* Смена экрана обзор <-> редактор: лёгкий подъём и проявление.
+   Анимация висит на :not([hidden]) - при показе элемента из display:none
+   она запускается заново. */
+@keyframes msScreenIn {
+  from { opacity: 0; transform: translateY(10px) scale(.995); }
+  to   { opacity: 1; transform: none; }
+}
+#editor:not([hidden]) { animation: msScreenIn .34s var(--ease) both; }
+#browser:not([hidden]) { animation: msScreenIn .26s var(--ease) both; }
+
+/* Нажатие у кнопок обзора и дока: лёгкое «вдавливание» */
+.br-tool-btn:active, .br-folder:active, .br-text-btn:active,
+.dock-btn:active, .capsule-btn:active { transform: scale(.96); }
+.br-item:active, .br-folder-item:active { transform: scale(.985); }
+
+@media (prefers-reduced-motion: reduce) {
+  #editor:not([hidden]), #browser:not([hidden]) { animation: none; }
+}

@@ -269,6 +269,29 @@ function renderSidebar() {
     const activeItem = nav.querySelector('.br-folder-item.is-active')
     if (activeItem) activeItem.scrollIntoView({ block: 'nearest' })
   }
+  updateNavIndicator()
+}
+
+/* 2.32: скользящий янтарный индикатор активного раздела слева.
+   Один и тот же узел переносится в конец #br-nav после каждой перерисовки,
+   поэтому при смене раздела он плавно едет к новому пункту (transition). */
+let navInd = null
+function updateNavIndicator() {
+  const nav = document.getElementById('br-nav')
+  if (!nav) return
+  if (!navInd) {
+    navInd = el('span', 'br-nav-ind')
+    navInd.setAttribute('aria-hidden', 'true')
+  }
+  if (navInd.parentNode !== nav) nav.appendChild(navInd)
+  const active = nav.querySelector('.br-folder-item.is-active') || nav.querySelector('.br-item.is-active')
+  if (!active) { navInd.style.opacity = '0'; return }
+  const nr = nav.getBoundingClientRect()
+  const ar = active.getBoundingClientRect()
+  if (!nr.height || !ar.height) { navInd.style.opacity = '0'; return }
+  const top = Math.round(ar.top - nr.top + (ar.height - 18) / 2)
+  navInd.style.opacity = '1'
+  navInd.style.transform = 'translateY(' + top + 'px)'
 }
 
 function renderHead(list) {
