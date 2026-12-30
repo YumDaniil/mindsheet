@@ -1509,3 +1509,25 @@
   })()
 
 })()
+
+/* ───────── Окно конфликта синхронизации: кнопки решения ───────── */
+;(function () {
+  const dialog = document.querySelector('.dialog')
+  if (!dialog) return
+  const btns = dialog.querySelectorAll('.dlg-btn')
+  const out = dialog.querySelector('.dlg-result')
+  const texts = {
+    local: 'Принято. Оставляем версию с этого Mac.',
+    remote: 'Принято. Оставляем версию с другого устройства.',
+    both: 'Принято. Оставляем обе карты: «Мои инструменты 1» и «Мои инструменты 2».'
+  }
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btns.forEach(function (b) { b.classList.toggle('is-chosen', b === btn) })
+      if (out) {
+        out.textContent = texts[btn.dataset.choice] || ''
+        out.classList.add('show')
+      }
+    })
+  })
+})()
