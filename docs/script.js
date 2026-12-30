@@ -131,9 +131,10 @@
     els.forEach(function (el) { el.textContent = '0'; io.observe(el) })
   }
 
-  /* ───────── Прогресс прокрутки + шапка ───────── */
+  /* ───────── Прогресс прокрутки + шапка + кнопка «Наверх» ───────── */
   const progress = document.getElementById('progress')
   const topbar = document.getElementById('topbar')
+  const toTop = document.getElementById('toTop')
   let scrollTick = false
   function onScroll () {
     if (scrollTick) return
@@ -144,11 +145,17 @@
       const k = max > 0 ? h.scrollTop / max : 0
       if (progress) progress.style.transform = 'scaleX(' + k + ')'
       if (topbar) topbar.classList.toggle('scrolled', h.scrollTop > 24)
+      if (toTop) toTop.classList.toggle('show', h.scrollTop > 600)
       scrollTick = false
     })
   }
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+    })
+  }
 
   /* ───────── Tilt + подсветка карточек ───────── */
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -174,6 +181,103 @@
       })
     })
   }
+
+  /* ───────── Параллакс hero от курсора (слои .glow) ───────── */
+  if (canHover && !reduce) {
+    const hero = document.getElementById('hero')
+    if (hero) {
+      const MAXP = 14
+      let px = 0
+      let py = 0
+      let rafId = 0
+      function applyParallax () {
+        rafId = 0
+        hero.style.setProperty('--px', px.toFixed(2) + 'px')
+        hero.style.setProperty('--py', py.toFixed(2) + 'px')
+      }
+      hero.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType && ev.pointerType !== 'mouse' && ev.pointerType !== 'pen') return
+        const r = hero.getBoundingClientRect()
+        if (!r.width || !r.height) return
+        const nx = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width) * 2 - 1))
+        const ny = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height) * 2 - 1))
+        px = nx * MAXP
+        py = ny * MAXP
+        if (!rafId) rafId = requestAnimationFrame(applyParallax)
+      })
+      hero.addEventListener('pointerleave', function () {
+        px = 0
+        py = 0
+        if (!rafId) rafId = requestAnimationFrame(applyParallax)
+      })
+    }
+  }
+
+  /* ───────── Магнитные кнопки (.btn) ───────── */
+  if (canHover && !reduce) {
+    const magBtns = Array.prototype.slice.call(document.querySelectorAll('.btn'))
+    if (magBtns.length) {
+      const RAD = 30
+      const MAXB = 5
+      let mx = -9999
+      let my = -9999
+      let mraf = 0
+      function applyMagnet () {
+        mraf = 0
+        for (let i = 0; i < magBtns.length; i++) {
+          const b = magBtns[i]
+          const r = b.getBoundingClientRect()
+          if (!r.width || !r.height) continue
+          const dx = mx - (r.left + r.width / 2)
+          const dy = my - (r.top + r.height / 2)
+          if (Math.abs(dx) <= r.width / 2 + RAD && Math.abs(dy) <= r.height / 2 + RAD) {
+            const tx = Math.max(-MAXB, Math.min(MAXB, (dx / (r.width / 2 + RAD)) * MAXB))
+            const ty = Math.max(-MAXB, Math.min(MAXB, (dy / (r.height / 2 + RAD)) * MAXB))
+            b.style.setProperty('--tx', tx.toFixed(2) + 'px')
+            b.style.setProperty('--ty', ty.toFixed(2) + 'px')
+          } else if (b.style.getPropertyValue('--tx')) {
+            b.style.removeProperty('--tx')
+            b.style.removeProperty('--ty')
+          }
+        }
+      }
+      document.addEventListener('pointermove', function (ev) {
+        if (ev.pointerType && ev.pointerType !== 'mouse' && ev.pointerType !== 'pen') return
+        mx = ev.clientX
+        my = ev.clientY
+        if (!mraf) mraf = requestAnimationFrame(applyMagnet)
+      }, { passive: true })
+      document.documentElement.addEventListener('pointerleave', function () {
+        mx = -9999
+        my = -9999
+        if (!mraf) mraf = requestAnimationFrame(applyMagnet)
+      })
+    }
+  }
+
+  /* ───────── Частые вопросы: аккордеон ───────── */
+  ;(function initFaq () {
+    const items = Array.prototype.slice.call(document.querySelectorAll('.faq-item'))
+    if (!items.length) return
+    function setOpen (item, open) {
+      const btn = item.querySelector('.faq-btn')
+      const ans = item.querySelector('.faq-a')
+      if (!btn) return
+      item.classList.toggle('open', open)
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false')
+      if (ans) ans.setAttribute('aria-hidden', open ? 'false' : 'true')
+    }
+    items.forEach(function (item) {
+      const btn = item.querySelector('.faq-btn')
+      if (!btn) return
+      setOpen(item, item.classList.contains('open'))
+      btn.addEventListener('click', function () {
+        const willOpen = !item.classList.contains('open')
+        items.forEach(function (other) { if (other !== item) setOpen(other, false) })
+        setOpen(item, willOpen)
+      })
+    })
+  })()
 
   /* ───────── Карты мыслей на SVG ───────── */
   const NS = 'http://www.w3.org/2000/svg'

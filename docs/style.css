@@ -122,7 +122,9 @@ html[data-theme="light"] .i-sun{display:none}
   padding:13px 22px; border-radius:999px; border:0; cursor:pointer;
   font-weight:700; font-size:15px; line-height:1.2; text-decoration:none; white-space:nowrap;
   overflow:hidden; text-align:center; justify-content:center;
-  transition:transform .25s var(--ease), box-shadow .3s, background .3s, color .3s, border-color .3s;
+  /* магнитное смещение: отдельное свойство translate, чтобы не спорить с transform :hover */
+  translate:var(--tx, 0px) var(--ty, 0px);
+  transition:transform .25s var(--ease), translate .3s var(--ease), box-shadow .3s, background .3s, color .3s, border-color .3s;
 }
 .btn svg{width:18px; height:18px; flex:none}
 .btn-sm{padding:9px 16px; font-size:13.5px}
@@ -167,9 +169,10 @@ h2{margin:0 0 18px; font-size:clamp(34px, 4.8vw, 62px); line-height:1.04; letter
 /* ─────────── HERO ─────────── */
 .hero{position:relative; min-height:100svh; display:flex; align-items:center; padding:140px 0 80px; overflow:hidden}
 #net{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:.82}
-.glow{position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0}
-.g1{width:52vw; height:52vw; right:-12vw; top:-16vw; background:radial-gradient(circle, rgba(212,136,74,.22), transparent 65%); animation:glowFloat 14s ease-in-out infinite alternate}
-.g2{width:40vw; height:40vw; left:-12vw; bottom:-18vw; background:radial-gradient(circle, rgba(95,143,136,.18), transparent 65%); animation:glowFloat 18s ease-in-out infinite alternate-reverse}
+.glow{position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; transition:translate .45s var(--ease)}
+/* параллакс: --px/--py ставит script.js на #hero; translate не конфликтует с transform-анимацией glowFloat */
+.g1{width:52vw; height:52vw; right:-12vw; top:-16vw; background:radial-gradient(circle, rgba(212,136,74,.22), transparent 65%); animation:glowFloat 14s ease-in-out infinite alternate; translate:var(--px, 0px) var(--py, 0px)}
+.g2{width:40vw; height:40vw; left:-12vw; bottom:-18vw; background:radial-gradient(circle, rgba(95,143,136,.18), transparent 65%); animation:glowFloat 18s ease-in-out infinite alternate-reverse; translate:calc(var(--px, 0px) * -.65) calc(var(--py, 0px) * -.65)}
 @keyframes glowFloat{from{transform:translate3d(0,0,0) scale(1)} to{transform:translate3d(-3vw,4vh,0) scale(1.08)}}
 
 .hero-grid{position:relative; z-index:2; display:grid; grid-template-columns:1.06fr .94fr; gap:clamp(26px, 4vw, 64px); align-items:center}
@@ -242,6 +245,21 @@ h2{margin:0 0 18px; font-size:clamp(34px, 4.8vw, 62px); line-height:1.04; letter
   margin-left:1.5em; color:var(--amber); opacity:.85;
 }
 @keyframes marq{to{transform:translateX(-50%)}}
+
+/* тонкая лента-тикер между «окном приложения» и «Попробуй прямо тут» */
+.marquee.marquee-thin{padding:11px 0; background:rgba(255,255,255,.015)}
+html[data-theme="light"] .marquee.marquee-thin{background:rgba(42,39,35,.02)}
+.marquee-thin .marquee-track{animation-duration:34s}
+.marquee-thin .marquee-group span{
+  font-family:var(--font-body); font-style:normal; font-weight:800;
+  font-size:12.5px; line-height:1.4; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); padding-right:.55em;
+}
+.marquee-thin .marquee-group span::after{
+  content:"·"; font-style:normal; font-size:1.3em; line-height:1; vertical-align:middle;
+  margin-left:1.2em; color:var(--amber-2); opacity:.9;
+}
+.marquee-thin + .try{padding-top:clamp(28px, 4vw, 56px)}
 
 /* ─────────── Окно приложения ─────────── */
 .mock-wrap{perspective:1300px; max-width:1080px; margin-inline:auto}
@@ -778,3 +796,67 @@ html.ny .hn-dot, html.ny .tip-dot{cursor:pointer; position:relative; transition:
   .cd-cell b{font-size:clamp(24px, 8vw, 32px)}
   .cd-cell i{font-size:11.5px; margin-top:4px}
 }
+
+/* ───────── Частые вопросы (аккордеон) ───────── */
+.faq-list{max-width:760px; margin-top:6px}
+.faq-item{
+  border:1px solid var(--line); border-radius:18px; background:var(--panel);
+  transition:border-color .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease);
+}
+.faq-item + .faq-item{margin-top:10px}
+.faq-item.open{
+  border-color:rgba(212,136,74,.45);
+  background:linear-gradient(180deg, rgba(212,136,74,.07), var(--panel) 70%);
+  box-shadow:0 22px 44px -36px rgba(212,136,74,.5);
+}
+.faq-h{margin:0; font:inherit}
+.faq-btn{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  width:100%; padding:18px 20px; border:0; border-radius:18px;
+  background:none; color:var(--ink); cursor:pointer; text-align:left;
+  font-family:var(--font-body); font-size:clamp(15.5px, 1.5vw, 17px); font-weight:700; line-height:1.35;
+  transition:color .25s var(--ease);
+}
+.faq-btn:hover{color:var(--amber-2)}
+.faq-ico{
+  position:relative; flex:none; width:28px; height:28px; border-radius:50%;
+  border:1px solid var(--line-2); color:var(--muted);
+  transition:transform .4s var(--ease), border-color .3s, color .3s, background .3s;
+}
+.faq-ico::before, .faq-ico::after{
+  content:""; position:absolute; left:50%; top:50%; width:11px; height:1.7px; margin:-0.85px 0 0 -5.5px;
+  border-radius:2px; background:currentColor;
+}
+.faq-ico::after{transform:rotate(90deg)}
+.faq-item.open .faq-ico{transform:rotate(45deg); color:var(--amber-2); border-color:rgba(212,136,74,.6)}
+.faq-btn:hover .faq-ico{color:var(--amber-2); border-color:rgba(212,136,74,.6)}
+.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s var(--ease)}
+.faq-a-in{overflow:hidden; min-height:0}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a p{margin:0; padding:0 20px 20px; max-width:64ch; color:var(--muted); font-size:15px; line-height:1.65}
+
+/* ───────── Кнопка «Наверх» ───────── */
+.to-top{
+  position:fixed; right:clamp(16px, 3vw, 28px); bottom:clamp(16px, 3vw, 28px); z-index:45;
+  width:46px; height:46px; padding:0; border-radius:50%; display:grid; place-items:center;
+  border:1px solid var(--line-2); background:var(--bg-2); color:var(--ink); cursor:pointer;
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.65);
+  opacity:0; visibility:hidden; translate:0 12px; pointer-events:none;
+  transition:opacity .35s var(--ease), translate .35s var(--ease), visibility .35s, color .25s, border-color .25s, background .3s;
+}
+.to-top.show{opacity:1; visibility:visible; translate:0 0; pointer-events:auto}
+.to-top:hover{color:var(--amber-2); border-color:rgba(212,136,74,.7)}
+.to-top svg{width:20px; height:20px; display:block}
+html[data-theme="light"] .to-top{background:#fff}
+@media (max-width:640px){
+  .to-top{width:42px; height:42px}
+  .faq-btn{padding:15px 16px}
+  .faq-a p{padding:0 16px 16px}
+}
+
+/* ───────── Меньше движения: новое статично ───────── */
+.reduce .marquee-track{animation:none !important; transform:none !important}
+.reduce .glow{transition:none !important}
+.reduce .btn{transition:none !important}
+.reduce .faq-a, .reduce .faq-ico, .reduce .faq-btn, .reduce .faq-item{transition:none !important}
+.reduce .to-top{transition:none !important}
